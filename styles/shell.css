@@ -1,0 +1,46 @@
+/* Shiori's shared shell. Learning keeps its existing component styles in styles.css. */
+.shiori-header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px clamp(20px,5vw,76px); border-bottom:1px solid var(--border); background:var(--shell-surface); flex-wrap:wrap }
+.shiori-brand { color:inherit; text-decoration:none; display:flex; gap:12px; align-items:center; font-size:22px; letter-spacing:-.7px; font-weight:650 }
+.shiori-mark { color:var(--accent); font-size:29px; font-family:serif }
+.shiori-brand small { font-size:12px; color:var(--muted); font-weight:400; letter-spacing:.4px }
+.shiori-nav,.workspace-actions { display:flex; align-items:center; gap:20px; flex-wrap:wrap }
+.shiori-nav a { color:var(--muted); font-size:13px; text-decoration:none; padding:8px 0 }
+.shiori-nav a[aria-current=page] { color:var(--accent); box-shadow:0 2px var(--accent) }
+.workspace-actions { gap:9px }
+.workspace-actions button { font-size:12px }
+.home-page,.lab-page,.site-message { max-width:1120px; margin:auto; padding:clamp(35px,7vw,90px) 24px }
+.home-intro { max-width:680px; margin-bottom:48px }
+.home-intro h1:focus,.lab-page h1:focus { outline:none }
+.home-intro h1,.lab-page h1 { font-family:Georgia,serif; font-weight:400; font-size:clamp(38px,6vw,64px); line-height:1.12; letter-spacing:-1.8px; margin:18px 0 }
+.home-intro>p:last-child,.lab-intro { color:var(--muted); font-size:16px; line-height:1.8; max-width:560px }
+.intent-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.intent-card { border:1px solid var(--border); border-radius:16px; padding:30px; background:var(--shell-surface); min-height:225px; display:flex; flex-direction:column; align-items:flex-start }
+.intent-card.available { border-color:var(--accent); background:var(--shell-highlight) }
+.intent-number { font-size:12px; color:var(--muted); letter-spacing:2px }
+.intent-card h2 { font-size:21px; font-weight:550; letter-spacing:-.5px; margin:20px 0 10px }
+.intent-card p { color:var(--muted); font-size:14px; line-height:1.7; margin:0 0 22px; max-width:360px }
+.intent-card a { text-decoration:none; margin-top:auto }
+.coming-soon { margin-top:auto; font-size:11px; text-transform:uppercase; letter-spacing:1.4px; color:var(--muted) }
+.home-footnote { display:flex; justify-content:space-between; align-items:baseline; gap:20px; margin-top:30px; color:var(--muted); font-size:12px; line-height:1.8; flex-wrap:wrap }
+.home-footnote a,.lab-page>a { color:var(--accent) }
+.workspace-status { margin:0; padding:10px 24px; text-align:center; font-size:12px; color:var(--muted); border-bottom:1px solid var(--border) }
+.workspace-status:empty { display:none }
+.site-message h1 { font-family:Georgia,serif; font-weight:400 }
+.lab-frame { width:100%; height:min(85vh,1100px); min-height:650px; border:1px solid var(--border); border-radius:12px; background:#101512 }
+.lab-toolbar { display:flex; justify-content:space-between; align-items:center; padding:14px 24px; gap:16px; flex-wrap:wrap }
+.lab-toolbar a { color:var(--accent); font-size:13px }
+.backup-dialog { width:min(620px,calc(100% - 32px)) }
+.backup-dialog p { line-height:1.7 }
+.backup-summary { white-space:pre-line }
+body[data-route=learning] .app-shell { min-height:calc(100vh - 85px) }
+@media(max-width:700px) {
+  .shiori-header { padding:16px 20px; gap:13px }
+  .shiori-brand small { display:none }
+  .workspace-actions { width:100%; gap:8px }
+  .shiori-nav { gap:16px }
+  .intent-grid { grid-template-columns:1fr }
+  .intent-card { min-height:215px; padding:25px }
+  .home-intro { margin-bottom:30px }
+  .home-page,.lab-page { padding-top:34px }
+  .lab-frame { min-height:1050px }
+}

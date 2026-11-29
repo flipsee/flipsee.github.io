@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "decks": [
+    {
+      "id": "everyday-science",
+      "name": "Everyday science",
+      "description": "A few big ideas about the world around us.",
+      "cards": [
+        {
+          "id": "science-1",
+          "question": "Why does the sky appear blue?",
+          "answer": "Air molecules scatter shorter blue wavelengths of sunlight more strongly than longer red wavelengths. This is called Rayleigh scattering."
+        },
+        {
+          "id": "science-2",
+          "question": "What is the difference between weather and climate?",
+          "answer": "Weather describes short-term atmospheric conditions. Climate describes their long-term patterns, usually measured over decades."
+        },
+        {
+          "id": "science-3",
+          "question": "What does photosynthesis do?",
+          "answer": "Plants use light energy to convert carbon dioxide and water into sugars, releasing oxygen."
+        },
+        {
+          "id": "science-4",
+          "question": "Why does ice float on water?",
+          "answer": "Water expands as it freezes. Its solid crystal structure is less dense than liquid water, so ice floats."
+        },
+        {
+          "id": "science-5",
+          "question": "What is an ecosystem?",
+          "answer": "A community of living organisms interacting with each other and with their physical environment."
+        }
+      ]
+    },
+    {
+      "id": "design-basics",
+      "name": "Design basics",
+      "description": "Small principles that make a big visual difference.",
+      "cards": [
+        {
+          "id": "design-1",
+          "question": "What is visual hierarchy?",
+          "answer": "The arrangement of elements to guide attention in order of importance, using size, contrast, spacing, and placement."
+        },
+        {
+          "id": "design-2",
+          "question": "What is negative space?",
+          "answer": "The empty space around and between elements. It helps separate content and gives a composition room to breathe."
+        },
+        {
+          "id": "design-3",
+          "question": "What is an affordance?",
+          "answer": "A property of an object that makes an action possible, such as a handle that can be pulled."
+        }
+      ]
+    },
+    {
+      "id": "world-geography",
+      "name": "World geography",
+      "description": "Get to know the places beyond your doorstep.",
+      "cards": [
+        {
+          "id": "geo-1",
+          "question": "Which ocean is the largest?",
+          "answer": "The Pacific Ocean."
+        },
+        {
+          "id": "geo-2",
+          "question": "On which continent is the Sahara Desert?",
+          "answer": "Africa."
+        },
+        {
+          "id": "geo-3",
+          "question": "What is the capital of Japan?",
+          "answer": "Tokyo."
+        }
+      ]
+    },
+    {
+      "id": "sample-cloze",
+      "name": "Cloze · science in context",
+      "description": "Recall the missing words. Reveal all blanks together, then choose your recall rating.",
+      "cards": [
+        {
+          "id": "cloze-1",
+          "question": "Plants use {{photosynthesis}} to turn light energy into chemical energy.",
+          "answer": "Plants use photosynthesis to turn light energy into chemical energy.",
+          "type": "cloze",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        },
+        {
+          "id": "cloze-2",
+          "question": "At standard atmospheric pressure, water freezes at {{0}} °C and boils at {{100}} °C.",
+          "answer": "At standard atmospheric pressure, water freezes at 0 °C and boils at 100 °C.",
+          "type": "cloze",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        },
+        {
+          "id": "cloze-3",
+          "question": "The {{heart}} pumps blood through the circulatory system.",
+          "answer": "The heart pumps blood through the circulatory system.",
+          "type": "cloze",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        }
+      ]
+    },
+    {
+      "id": "sample-images",
+      "name": "Images · flags of the world",
+      "description": "Identify flags from pictures, then try a card with its image on the answer side.",
+      "cards": [
+        {
+          "id": "image-1",
+          "question": "Which country uses this flag?",
+          "answer": "France",
+          "type": "image",
+          "tags": [],
+          "imageData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAIAAABd+SbeAAAApUlEQVR4nO3QMREAIAADsXphQgJCkYkGkFGG/L2CJGNXvqXOXJUDGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBB/wP9AI7MtaO1ARglAAAAAElFTkSuQmCC",
+          "imageAlt": "Three vertical stripes: blue, white and red, from left to right.",
+          "imageSide": "question",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        },
+        {
+          "id": "image-2",
+          "question": "Which country uses this flag?",
+          "answer": "Italy",
+          "type": "image",
+          "tags": [],
+          "imageData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAIAAABd+SbeAAAApUlEQVR4nO3QQREAIADDsPlBAA4QiDAsgYzxSK8KkuxV+ZY6Y1YOaNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMG/Q/0A3bnwiOQdn/vAAAAAElFTkSuQmCC",
+          "imageAlt": "Three vertical stripes: green, white and red, from left to right.",
+          "imageSide": "question",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        },
+        {
+          "id": "image-3",
+          "question": "What does the national flag of Japan look like?",
+          "answer": "A red disc centered on a white field.",
+          "type": "image",
+          "tags": [],
+          "imageData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABQCAIAAABd+SbeAAABLElEQVR4nO3bsQ3DMAADQS2U/ZvslhQC3NoI7Cel/EMDCFda9PgY0khf4F8SGkpoKKGhhIYSGkpoKKGhhIYSGkpoKKGhhIYSGkpoKKGhFoB+j9eVk77mSb3QF31XEW+E/pm4mbsL+hbiTu4i6NuVq6xboB9S7rGugH5UucQ6Dw0oN1iHoTHluHUSGlbOWsegI8pBa6GhMtBB5ZS10FAB6LhyxFpoKKGhaOi4b8paaCihoYSGEhpKaCihoYSGEhpKaCihoYSGEhrKr3dQQkMJDeWbIZTQUO46oISGcnsH5ZoUyn00VB7axT/a3spF0P6Vhbarch30bDPiWSP0bBviWS/00dK+RwtA75HQUEJDCQ0lNJTQUEJDCQ0lNJTQUEJDCQ0lNJTQUEJDCQ31BZIwj2whGXjfAAAAAElFTkSuQmCC",
+          "imageAlt": "A white rectangle with a centered red disc.",
+          "imageSide": "answer",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        }
+      ]
+    },
+    {
+      "id": "sample-choice",
+      "name": "Multiple choice · everyday science",
+      "description": "Choose one answer, check it, then rate your recall.",
+      "cards": [
+        {
+          "id": "choice-1",
+          "question": "Which planet is known as the Red Planet?",
+          "answer": "Mars",
+          "type": "choice",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Saturn"
+          ],
+          "correctChoice": 1,
+          "correctChoices": [
+            1
+          ],
+          "shuffleChoices": true,
+          "explanation": "Iron oxide on the surface gives Mars its reddish appearance."
+        },
+        {
+          "id": "choice-2",
+          "question": "Which gas do plants absorb during photosynthesis?",
+          "answer": "Carbon dioxide",
+          "type": "choice",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [
+            "Oxygen",
+            "Nitrogen",
+            "Carbon dioxide"
+          ],
+          "correctChoice": 2,
+          "correctChoices": [
+            2
+          ],
+          "shuffleChoices": true,
+          "explanation": "Plants use carbon dioxide and water to make sugars, releasing oxygen."
+        },
+        {
+          "id": "choice-3",
+          "question": "Which state of water is least dense under normal conditions?",
+          "answer": "Water vapor",
+          "type": "choice",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [
+            "Ice",
+            "Liquid water",
+            "Water vapor"
+          ],
+          "correctChoice": 2,
+          "correctChoices": [
+            2
+          ],
+          "shuffleChoices": true,
+          "explanation": "Water vapor is a gas, with molecules much farther apart than in liquid water or ice."
+        },
+        {
+          "id": "choice-4",
+          "question": "Which of these are mammals? Select all that apply.",
+          "answer": "Dolphin\nBat",
+          "type": "choice",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [
+            "Dolphin",
+            "Shark",
+            "Bat",
+            "Penguin"
+          ],
+          "correctChoice": 0,
+          "correctChoices": [
+            0,
+            2
+          ],
+          "shuffleChoices": true,
+          "explanation": "Dolphins and bats are mammals: they breathe air and feed their young milk. Sharks are fish, and penguins are birds."
+        }
+      ]
+    },
+    {
+      "id": "sample-typed",
+      "name": "Typed answers · world capitals",
+      "description": "Type the capital and check your answer. Case and extra whitespace do not matter; choose a rating afterward.",
+      "cards": [
+        {
+          "id": "typed-1",
+          "question": "What is the capital of Japan?",
+          "answer": "Tokyo",
+          "type": "typed",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        },
+        {
+          "id": "typed-2",
+          "question": "What is the capital of France?",
+          "answer": "Paris",
+          "type": "typed",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        },
+        {
+          "id": "typed-3",
+          "question": "What is the capital of New Zealand?",
+          "answer": "Wellington",
+          "type": "typed",
+          "tags": [],
+          "imageData": "",
+          "imageAlt": "",
+          "imageSide": "question",
+          "choices": [],
+          "correctChoice": null,
+          "correctChoices": [],
+          "shuffleChoices": true,
+          "explanation": ""
+        }
+      ]
+    }
+  ]
+}

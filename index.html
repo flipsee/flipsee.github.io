@@ -1,46 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <!-- <link rel="icon" href="%PUBLIC_URL%/favicon.ico" /> -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <!-- <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" /> -->
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <!-- <link rel="manifest" href="%PUBLIC_URL%/manifest.json" /> -->
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <div>
-        <a href="calendar.html" title="SGX Academy Calendar">SGX Academy Calendar</a>
-    </div>    
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Shiori — A little room to think</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="shiori-header">
+    <a class="shiori-brand" href="#/" aria-label="Shiori home"><span class="shiori-mark" aria-hidden="true">栞</span> shiori <small>A little room to think.</small></a>
+    <nav class="shiori-nav" aria-label="Main navigation">
+      <a href="#/" data-route="/">Home</a><a href="#/thinking" data-route="/thinking">Thinking</a><a href="#/learning" data-route="/learning">Learning</a><a href="#/utilities" data-route="/utilities">Utilities</a><a href="#/lab" data-route="/lab">Test Lab</a>
+    </nav>
+    <div id="learning-actions" class="workspace-actions" role="group" aria-label="Workspace actions">
+      <button id="workspace-settings" class="button secondary" type="button">Settings</button>
+      <button id="workspace-backup" class="button secondary" type="button">Backup / restore</button>
+    </div>
+  </header>
+  <p id="workspace-status" class="workspace-status" role="status" aria-live="polite">Opening local workspace…</p>
+  <main id="home-page" class="home-page" aria-labelledby="home-title">
+    <div class="home-intro"><p class="eyebrow">YOUR PERSONAL TRAIL MARKER</p><h1 id="home-title" tabindex="-1">Make room for<br>what matters.</h1><p>A quiet place to think things through, keep learning, and make everyday decisions a little easier. Where would you like to begin?</p></div>
+    <div class="intent-grid">
+      <section class="intent-card"><span class="intent-number">01 / THINK</span><h2>Thinking &amp; Decisions</h2><p>Find a clearer way forward with guided frameworks and space to reflect.</p><a class="button secondary" href="#/thinking">Explore methods <span aria-hidden="true">↗</span></a></section>
+      <section class="intent-card available"><span class="intent-number">02 / LEARN</span><h2>Learning &amp; Retention</h2><p>A few cards, a little practice. Build understanding that stays with you.</p><a class="button primary" href="#/learning">Open Learning <span aria-hidden="true">↗</span></a></section>
+      <section class="intent-card"><span class="intent-number">03 / MAKE</span><h2>Work &amp; Dev Utilities</h2><p>HTML / URL and Base64 encoding, JSON formatting, and Unix timestamp conversion. Small, focused tools to get back to your work.</p><a class="button secondary" href="#/utilities">Open utilities</a></section>
+      <section class="intent-card"><span class="intent-number">04 / CHOOSE</span><h2>Life &amp; Quick Pickers</h2><p>Let a small nudge help you choose what to eat or what to try next.</p><span class="coming-soon">Coming later</span></section>
+    </div>
+    <footer class="home-footnote"><span>Saved in this browser. No account needed.<br>Keep a backup for another device or a fresh start.</span><a href="#/lab">Curious? Explore the Test Lab ↗</a></footer>
+  </main>
+  <main id="thinking-page" class="thinking-page" aria-labelledby="thinking-title" hidden></main>
+  <main id="utilities-page" class="utilities-page" aria-labelledby="utilities-title" hidden></main>
+  <main id="lab-page" class="lab-page" aria-labelledby="lab-title" hidden>
+    <p class="eyebrow">SPACE TO EXPERIMENT</p><h1 id="lab-title" tabindex="-1">Test Lab</h1><p class="lab-intro">Small experiments, playful ideas, and things worth trying.</p>
+    <section class="intent-card"><span class="intent-number">EXPERIMENT / 01</span><h2>Free Kick Lab</h2><p>Find your perfect curve. Explore how power, angle and spin shape a football's flight.</p><a class="button primary" href="#/lab/freekick">Open Free Kick <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <section id="freekick-page" aria-label="Test Lab: Free Kick" hidden>
+    <div class="lab-toolbar"><a href="#/lab">← Test Lab</a><span>Free Kick Lab · an experiment in simplified physics</span><a href="test-lab/freekick.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <iframe id="freekick-frame" class="lab-frame" title="Free Kick Lab interactive football simulator" sandbox="allow-scripts allow-top-navigation-by-user-activation"></iframe>
+  </section>
+  <main id="site-message" class="site-message" hidden><h1 id="site-message-title" tabindex="-1">Page not found</h1><p id="site-message-detail"></p><a href="#/">Return home</a></main>
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" id="deck-sidebar" aria-label="Your learning decks">
+      <button id="close-decks" type="button" class="button secondary mobile-nav-control">Close decks</button>
+      <a class="brand" href="#/" aria-label="Shiori home"><span class="brand-icon">栞</span> shiori<span class="brand-dot">.</span></a>
+      <div class="account-panel"><strong id="account-name"></strong><span id="account-username"></span><a href="#/">← Home</a></div>
+      <span id="account-kids-mode" class="kids-mode-badge" hidden>Kids mode</span>
+      <div class="workspace-label">YOUR LEARNING SPACE</div>
+      <div class="nav-heading"><h2>My decks</h2><button class="icon-button" id="new-deck" title="Create a deck" aria-label="Create a deck">+</button></div>
+      <nav id="deck-list" aria-label="Study decks"></nav>
+      <button class="new-deck-button" id="new-deck-bottom">+ Create a new deck</button>
+      <button class="new-deck-button" id="add-sample-decks">+ Add sample decks</button>
+      <div class="sidebar-note"><span>✧</span><strong>Small steps. Lasting knowledge.</strong><p>A few cards today.<br>A little more you know tomorrow.</p></div>
+      <div class="storage-label"><span></span> <span id="sync-status" role="status" aria-live="polite">Saved on this device</span><button id="refresh-account" type="button" class="text-button">Load latest data</button><button id="open-import" type="button" class="text-button" aria-haspopup="dialog" hidden>Import browser cards</button></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <button id="toggle-decks" type="button" class="button secondary mobile-nav-control" aria-controls="deck-sidebar" aria-expanded="false">☰ Decks</button>
+        <span class="deck-breadcrumb">My decks <span class="breadcrumb">/</span> <strong id="breadcrumb"></strong></span><div class="topbar-actions"><span class="topbar-note">A LITTLE LEARNING, EVERY DAY</span><button id="open-settings" type="button" class="button secondary action-icon" aria-haspopup="dialog" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 3-.6 2.4-2 .9L4.2 6l-2 3.5L4 11v2l-1.8 1.5 2 3.5 2.2-.3 2 .9L9 21h6l.6-2.4 2-.9 2.2.3 2-3.5L20 13v-2l1.8-1.5-2-3.5-2.2.3-2-.9L15 3Z"/><circle cx="12" cy="12" r="3"/></svg><span class="action-tooltip" aria-hidden="true">Settings</span></button></div></header>
+      <div class="main-content">
+        <div class="page-heading"><div><div class="eyebrow">MAKE ROOM FOR WHAT YOU KNOW</div><h1 id="deck-title"></h1><p id="deck-description"></p></div><div class="deck-actions" role="group" aria-label="Deck actions">
+          <button class="button secondary action-icon" id="edit-deck" type="button" aria-haspopup="dialog" aria-label="Edit deck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/></svg><span class="action-tooltip" aria-hidden="true">Edit deck</span></button>
+          <button class="button secondary delete-button action-icon" id="delete-deck" type="button" aria-label="Delete deck"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span class="action-tooltip" aria-hidden="true">Delete deck</span></button>
+          <button class="button secondary action-icon" id="add-card" type="button" aria-haspopup="dialog" aria-label="Add card"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 8v8m-4-4h8"/></svg><span class="action-tooltip" aria-hidden="true">Add card</span></button>
+        </div></div>
+        <div class="tabs" role="group" aria-label="Deck view"><button id="study-tab" class="tab active" aria-pressed="true">Study</button><button id="cards-tab" class="tab" aria-pressed="false">All cards <span id="card-count"></span></button></div>
+        <div class="transfer-toolbar"><button id="open-statistics" class="text-button" type="button" aria-haspopup="dialog">Study statistics</button><button id="open-transfer" class="text-button" type="button" aria-haspopup="dialog">Import / export decks</button></div>
+        <aside id="difficult-panel" class="difficult-panel" hidden aria-label="Difficult cards"><p id="difficult-summary"></p><div class="deck-actions"><button id="practice-difficult" type="button" class="button secondary">Practice difficult cards</button><button id="view-difficult" type="button" class="text-button">Review / rewrite difficult cards</button></div></aside>
+        <section id="study-view" aria-label="Study session">
+          <aside class="learning-panel" aria-label="Learning progress">
+            <div class="learning-overview"><div id="learning-progress"></div><button id="start-daily-practice" class="button secondary" type="button">3-card practice</button></div>
+            <details id="learning-details"><summary>Weekly activity &amp; achievements</summary><div id="learning-history"></div></details>
+          </aside>
+          <div class="session-header">
+            <span id="progress-label"></span>
+            <details id="study-tools" class="study-tools"><summary>Study options</summary><div class="session-options">
+              <label class="randomize-option" title="Changing this option restarts the study session."><input id="randomize-order" type="checkbox" aria-describedby="order-help"> Randomize order</label>
+              <button id="restart-session" class="text-button">↻ Restart</button>
+              <button id="open-custom-study" type="button" class="text-button" aria-haspopup="dialog">Study mode</button>
+              <button id="return-scheduled" type="button" class="text-button" hidden>Back to scheduled reviews</button>
+            </div><p id="order-help" class="order-help">Changing card order restarts this session.</p></details>
+          </div>
+          <p id="schedule-info" class="schedule-info" aria-live="polite"></p>
+          <progress id="progress" value="0" max="1" aria-label="Session progress"></progress>
+          <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Reveal answer">
+            <div class="card-top"><span id="card-side">QUESTION</span><span id="card-position"></span></div>
+            <div class="card-body" aria-live="polite" aria-atomic="true"><img id="card-image" class="study-image" alt="" hidden><h2 id="card-text"></h2><p id="card-hint"></p><p id="session-reward" class="session-reward" hidden></p><div id="completion-details" class="completion-details" hidden></div></div>
+            <div class="card-bottom" id="flip-hint">Click to reveal answer <kbd>Space</kbd></div>
+          </div>
+          <div id="study-difficulty" class="difficult-panel" hidden><p id="card-difficulty"></p><button id="rewrite-current" type="button" class="text-button" aria-haspopup="dialog">Rewrite this card</button></div>
+          <div class="card-audio">
+            <span id="speech-status" role="status" aria-live="polite"></span>
+            <button id="read-aloud" type="button" class="button secondary read-aloud" aria-label="Read question aloud" title="Read aloud" aria-pressed="false" aria-describedby="speech-status" hidden>
+              <svg class="speaker-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>
+              <svg class="stop-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            </button>
+          </div>
+          <form id="typed-form" class="typed-answer" hidden><label class="field" for="typed-answer">Your answer<input id="typed-answer" type="text" autocomplete="off" spellcheck="false" maxlength="5000" aria-describedby="typed-feedback"></label><p id="typed-feedback" role="status"></p><button id="check-answer" class="button primary" type="submit">Check answer</button></form>
+          <form id="choice-form" class="typed-answer" hidden><fieldset><legend id="choice-instructions">Choose one answer</legend><div id="choice-options" class="choice-options"></div></fieldset><p id="choice-feedback" role="status" aria-live="polite"></p><p id="choice-explanation" class="choice-explanation" hidden></p><button id="check-choice" class="button primary" type="submit">Check answer</button></form>
+          <div class="study-actions" id="study-actions"></div>
+          <p id="study-encouragement" class="study-encouragement" role="status" aria-live="polite" hidden></p>
+          <div class="keyboard-help">Go at your own pace. Understanding comes before remembering.</div>
+        </section>
+        <section id="cards-view" aria-label="All cards" hidden><div class="list-heading"><h2>A little knowledge, collected.</h2><span>Question & answer</span></div><label class="difficult-filter"><input id="difficult-only" type="checkbox"> <span id="difficult-filter-label">Show difficult cards only</span> (<span id="difficult-count">0</span>)</label><div id="cards-list"></div></section>
+        <div class="session-summary" id="deck-session-summary"><div><div><strong id="total-stat">0</strong><span>Cards in this deck</span></div></div><div><div><strong id="known-stat">0</strong><span id="known-label">👍 Recalled</span></div></div><div><div><strong id="okay-stat">0</strong><span id="okay-label">😐 Partly recalled</span></div></div><div><div><strong id="review-stat">0</strong><span id="review-label">👎 Couldn’t recall</span></div></div></div>
+        <p class="page-footer">Less scrolling. More knowing. <span>Made for a focused mind.</span></p>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor"><form id="editor-form"><div class="dialog-heading"><h2 id="editor-title"></h2><button type="button" class="icon-button" id="close-editor" aria-label="Close dialog">×</button></div><div id="editor-fields"></div><p class="form-error" id="form-error" role="alert"></p><button class="button primary" type="submit">Save</button></form></dialog>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <div class="dialog-heading"><h2 id="settings-title">Make Shiori yours</h2><button id="close-settings" type="button" class="icon-button" aria-label="Close settings">×</button></div>
+      <p id="settings-profile" class="settings-intro">Your preferences are saved on this device. Changes take effect when you save.</p>
+      <fieldset><legend>Appearance</legend>
+        <label class="field" for="pref-appearance">Theme<select id="pref-appearance" name="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      </fieldset>
+      <fieldset><legend>Learning profile</legend>
+        <label class="import-option" for="pref-kids-mode"><input id="pref-kids-mode" name="kidsMode" type="checkbox" aria-describedby="kids-mode-help"><span>Kids mode</span></label>
+        <p id="kids-mode-help" class="settings-help">Use encouraging feedback and Help me, Almost and Got it ratings. Saved in this browser when you save settings. Kids mode does not restrict editing, deletion or sharing.</p>
+      </fieldset>
+      <fieldset><legend>Read aloud</legend>
+        <label class="field" for="pref-voice">Voice<select id="pref-voice" name="voiceURI"><option value="">Browser default</option></select></label>
+        <p id="voice-help" class="settings-help"></p>
+        <div class="settings-grid">
+          <label class="field" for="pref-speed">Reading speed<select id="pref-speed" name="readingSpeed"><option value="0.75">Slow (0.75×)</option><option value="1">Normal (1×)</option><option value="1.25">Fast (1.25×)</option></select></label>
+          <label class="field" for="pref-auto-read">Auto-read<select id="pref-auto-read" name="autoRead"><option value="off">Off</option><option value="questions">Questions</option><option value="answers">Answers on reveal</option><option value="both">Questions and answers on reveal</option></select></label>
+        </div>
+        <p class="settings-help">Auto-read starts as you interact with your study session. Answers are only spoken after you reveal them.</p>
+        <button id="preview-voice" type="button" class="button secondary">Try voice / stop</button>
+      </fieldset>
+      <fieldset><legend>Study preferences</legend>
+        <label class="field" for="pref-session-goal">Daily short-session goal<select id="pref-session-goal" name="dailySessionGoal"><option value="1">1 short session</option><option value="2">2 short sessions</option><option value="3">3 short sessions</option><option value="4">4 short sessions</option><option value="5">5 short sessions</option></select></label>
+        <p class="settings-help">Each short session has up to 3–5 cards. Finish a session to earn 10 points (stars in kids mode), whatever your answers. Goals are optional encouragement, not limits. Rest days never remove rewards.</p>
+        <div class="settings-grid">
+          <label class="field" for="pref-order">Card order<select id="pref-order" name="randomizeOrder"><option value="false">Original order</option><option value="true">Randomized</option></select></label>
+          <label class="field" for="pref-daily-limit">Daily study limit<input id="pref-daily-limit" name="dailyLimit" type="number" min="0" max="10000" step="1" required aria-describedby="daily-limit-help"></label>
+          <label class="field" for="pref-hints">Keyboard hints<select id="pref-hints" name="keyboardHints"><option value="true">Show</option><option value="false">Hide</option></select></label>
+        </div>
+        <p id="daily-limit-help" class="settings-help">0 means unlimited. Counts distinct cards reviewed across all decks today and resets at local midnight. Changing card order or the limit restarts your session.</p>
+      </fieldset>
+      <fieldset><legend>Review schedule</legend>
+        <p id="review-settings-help" class="settings-help">Applies to future ratings in every deck. Existing due dates stay as scheduled. “Couldn’t recall” resets a card to the retry interval.</p>
+        <label class="field" for="pref-again"><span id="pref-again-label">Couldn’t recall: retry after (minutes)</span><input id="pref-again" name="againMinutes" type="number" min="1" step="1" required></label>
+        <div class="settings-grid">
+          <label class="field" for="pref-okay"><span id="pref-okay-label">Partly recalled: first review (days)</span><input id="pref-okay" name="okayDays" type="number" min="0.01" step="0.01" required></label>
+          <label class="field" for="pref-good"><span id="pref-good-label">Recalled: first review (days)</span><input id="pref-good" name="goodDays" type="number" min="0.01" step="0.01" required></label>
+        </div>
+        <details><summary>Advanced</summary>
+          <div class="settings-grid">
+            <label class="field" for="pref-okay-multiplier"><span id="pref-okay-multiplier-label">Partly recalled multiplier</span><input id="pref-okay-multiplier" name="okayMultiplier" type="number" min="1.01" max="100" step="0.01" required></label>
+            <label class="field" for="pref-good-multiplier"><span id="pref-good-multiplier-label">Recalled multiplier</span><input id="pref-good-multiplier" name="goodMultiplier" type="number" min="1.01" max="100" step="0.01" required></label>
+          </div>
+          <label class="field" for="pref-max">Maximum review interval (days)<input id="pref-max" name="maxDays" type="number" min="0.01" max="36500" step="0.01" required></label>
+          <p class="settings-help">Later intervals use the multiplier, with the first interval as a minimum and the maximum as a cap.</p>
+        </details>
+        <p id="schedule-preview" class="schedule-preview" role="status" aria-live="polite"></p>
+        <button id="reset-review" type="button" class="text-button">Reset review schedule to defaults</button>
+      </fieldset>
+      <p id="settings-error" class="form-error" role="alert"></p>
+      <div class="settings-footer"><button id="reset-settings" type="button" class="text-button">Reset all to defaults</button><div><button id="cancel-settings" type="button" class="button secondary">Cancel</button><button type="submit" class="button primary">Save settings</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="custom-study" aria-labelledby="custom-title"><form id="custom-study-form">
+    <div class="dialog-heading"><h2 id="custom-title">Choose a study mode</h2><button id="close-custom-study" type="button" class="icon-button" aria-label="Close study modes">×</button></div>
+    <label class="field" for="custom-mode">Mode<select id="custom-mode"><option value="due">Scheduled reviews</option><option value="short">Short practice (3–5 cards)</option><option value="cram">Cram all cards</option><option value="missed">Practice missed cards</option><option value="tags">Study selected tags</option><option value="difficult">Practice difficult cards</option></select></label>
+    <div id="custom-short-field" hidden><label class="field" for="custom-short-size">Cards per session<select id="custom-short-size"><option value="3">3 cards</option><option value="4">4 cards</option><option value="5">5 cards</option></select></label><p class="settings-help">Available with Kids mode on or off. Practice up to the selected number of cards from this deck, including future cards, then finish with “You’re done!” If the deck has fewer cards, practice the available cards. Uses your card-order preference.</p></div>
+    <p id="custom-mode-help" class="settings-help">Modes apply to the current deck. Cram includes every card, even future cards. Missed cards have a latest scheduled rating of Couldn't recall. Tag practice includes cards matching any selected tag, regardless of due date.</p>
+    <p id="custom-difficulty-help" class="settings-help">Difficult cards have at least 3 Couldn't recall ratings among their last 8 tracked scheduled reviews. Two consecutive Recalled ratings clear the flag. Difficult-card practice includes future cards and does not change flags or schedules.</p>
+    <fieldset id="custom-tags-field" hidden><legend>Select up to 10 tags</legend><div id="custom-tag-list" class="custom-tag-list"></div></fieldset>
+    <p class="settings-help">Custom modes are practice: ratings do not change schedules, daily review progress or study statistics. Scheduled reviews use your normal daily limit and record review history. Starting a mode replaces the current session; switching decks returns to scheduled reviews.</p>
+    <p id="custom-preview" role="status" aria-live="polite" class="settings-help"></p><p id="custom-error" role="alert" class="form-error"></p>
+    <button id="custom-start" type="submit" class="button primary">Start session</button>
+  </form></dialog>
+  <dialog id="statistics" aria-labelledby="statistics-title">
+    <div class="dialog-heading"><h2 id="statistics-title">Study statistics</h2><button id="close-statistics" type="button" class="icon-button" aria-label="Close statistics">×</button></div>
+    <div class="statistics-filters"><label class="field" for="stats-scope">Deck<select id="stats-scope"><option value="all">All decks</option></select></label><label class="field" for="stats-period">Summary period<select id="stats-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="0">All recorded days</option></select></label><button id="stats-refresh" type="button" class="button secondary">Refresh</button></div>
+    <p id="stats-loading" role="status" hidden>Loading statistics…</p><p id="stats-error" class="form-error" role="alert"></p>
+    <p class="settings-help">The summary period applies to review counts and retention. Streaks use all recorded days; history shows all dates. Each saved scheduled-review rating counts as one review. Custom practice is excluded.</p>
+    <dl class="statistics-metrics"><div><dt>Reviews today</dt><dd id="stats-today">—</dd></div><div><dt>Reviews in period</dt><dd id="stats-reviews">—</dd></div><div><dt>Retention (repeat reviews)</dt><dd id="stats-retention">—</dd></div><div><dt>Current streak</dt><dd id="stats-streak">—</dd></div><div><dt>Longest streak</dt><dd id="stats-longest">—</dd></div><div><dt>Cards due now</dt><dd id="stats-due">—</dd></div></dl>
+    <p id="stats-retention-detail" class="settings-help"></p><p id="stats-breakdown" class="settings-help"></p>
+    <div class="statistics-columns"><section><h3>Activity · last 14 days</h3><div class="statistics-table" tabindex="0" role="region" aria-label="Daily study activity"><table><thead><tr><th scope="col">Day</th><th scope="col">Reviews</th><th id="stats-good-heading" scope="col">Recalled</th><th id="stats-okay-heading" scope="col">Partly</th><th id="stats-again-heading" scope="col">Missed</th></tr></thead><tbody id="stats-activity"></tbody></table></div></section><section><h3>Upcoming workload · 14 days</h3><div class="statistics-table" tabindex="0" role="region" aria-label="Upcoming cards due"><table><thead><tr><th scope="col">Day</th><th scope="col">Cards due</th></tr></thead><tbody id="stats-workload"></tbody></table></div></section></div>
+    <p id="stats-workload-detail" class="settings-help"></p>
+    <section><h3>Review history</h3><div class="statistics-table history-table" tabindex="0" role="region" aria-label="Saved review history"><table><thead><tr><th scope="col">Reviewed</th><th scope="col">Deck at review</th><th scope="col">Question at review</th><th id="stats-rating-heading" scope="col">Recall rating</th></tr></thead><tbody id="stats-history"></tbody></table></div><div class="statistics-pagination"><button id="stats-newer" type="button" class="button secondary" disabled>Newer reviews</button><span id="stats-page" class="settings-help"></span><button id="stats-older" type="button" class="button secondary" disabled>Older reviews</button></div></section>
+    <p id="stats-tracking" class="settings-help"></p>
+  </dialog>
+  <dialog id="transfer-dialog" aria-labelledby="transfer-title">
+    <div class="dialog-heading"><h2 id="transfer-title">Import / export decks</h2><button id="close-transfer" type="button" class="icon-button" aria-label="Close import and export">×</button></div>
+    <form id="transfer-export-form"><fieldset><legend>Export decks</legend>
+      <label class="field" for="transfer-export-scope">Decks<select id="transfer-export-scope"><option value="current">Current deck</option><option value="all">All decks</option></select></label>
+      <label class="field" for="transfer-export-format">File format<select id="transfer-export-format"><option value="json">JSON backup</option><option value="csv">CSV spreadsheet</option></select></label>
+      <label class="import-option"><input id="transfer-export-reviews" type="checkbox" checked> Include review schedules</label>
+      <p class="settings-help">Both formats preserve all card types and images. Include schedules for a deck backup, or turn them off to share fresh cards. Workspace preferences and activity are not included; use a full workspace backup for those.</p>
+      <button class="button secondary" type="submit">Download export</button>
+    </fieldset></form>
+    <form id="transfer-import-form"><fieldset><legend>Import decks</legend>
+      <label class="field" for="transfer-file">CSV or Still JSON file<input id="transfer-file" type="file" accept=".csv,.json,text/csv,application/json" required aria-describedby="transfer-file-help"></label>
+      <p id="transfer-file-help" class="settings-help">Up to 10 MB and 10,000 cards. Simple CSV files need question,answer headers (or front,back). Optional deck and description columns group cards into decks. Still exports also preserve advanced card fields. Your browser must have enough free storage for the imported cards and images.</p>
+      <p class="settings-help">Imports from Still do not include account history, rewards, preferences or saved sessions. Deck exports contain cards and optional schedules, not personal goals, points, stars, badges or activity. Use a full workspace backup to preserve these. Importing a deck never earns rewards or changes your achievements.</p>
+      <label class="field" for="transfer-name">Deck name when CSV has no deck column<input id="transfer-name" type="text" maxlength="80" value="Imported deck"></label>
+      <label class="import-option"><input id="transfer-keep-reviews" type="checkbox"> Keep review schedules from the file</label>
+      <p id="transfer-preview" class="settings-help" role="status" aria-live="polite"></p>
+      <button id="transfer-import-submit" class="button primary" type="submit" disabled>Add imported decks</button>
+    </fieldset></form>
+    <p id="transfer-error" class="form-error" role="alert"></p>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <div class="dialog-heading"><h2 id="import-title">Bring your cards along</h2><button id="close-import" type="button" class="icon-button" aria-label="Close import dialog">×</button></div>
+      <label class="field" for="import-source">Browser library<select id="import-source" required></select></label>
+      <p class="settings-help">Adds these decks and their review schedules to this local workspace. Existing decks and original browser data are preserved. Importing the same library again creates another copy.</p>
+      <label class="import-option"><input id="import-preferences" type="checkbox"> Also use this library’s settings</label>
+      <p id="import-error" class="form-error" role="alert"></p>
+      <div class="import-actions"><button id="cancel-import" type="button" class="button secondary">Cancel</button><button type="submit" class="button primary">Import into this workspace</button></div>
+    </form>
+  </dialog>
+  <dialog id="workspace-backup-dialog" class="backup-dialog" aria-labelledby="workspace-backup-title">
+    <div class="dialog-heading"><h2 id="workspace-backup-title">Keep your place.</h2><button id="close-workspace-backup" type="button" class="icon-button" aria-label="Close backup and restore">×</button></div>
+    <p>Download your complete Shiori workspace: cards, images, schedules, preferences, review history, rewards, saved study position and decision worksheets. Browser data belongs to this browser and site address; clearing it removes your workspace.</p>
+    <button id="download-workspace" class="button primary" type="button">Download workspace backup</button>
+    <hr>
+    <label class="field" for="restore-workspace-file">Restore a Shiori JSON backup<input id="restore-workspace-file" type="file" accept=".json,application/json" aria-describedby="workspace-restore-help"></label>
+    <p id="workspace-restore-help" class="settings-help">Up to 50 MB. Restore replaces this browser's workspace, including history and rewards. Download your current backup first. To add a Still deck CSV/JSON file, use Learning → Import / export decks.</p>
+    <p id="workspace-backup-preview" class="backup-summary" role="status"></p>
+    <button id="restore-workspace" class="button secondary" type="button" disabled>Replace workspace from backup</button>
+    <p id="workspace-backup-error" class="form-error" role="alert"></p>
+  </dialog>
+  <div class="toast" id="notice" role="status" hidden></div>
+</body>
 </html>

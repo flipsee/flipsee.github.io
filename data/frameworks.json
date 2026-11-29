@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "methods": [
+    {
+      "id": "eight-step-decision",
+      "version": 1,
+      "name": "Eight-Step Decision Worksheet",
+      "description": "Pause, gather facts, consider people and possibilities, and reach a clear decision in eight practical steps.",
+      "steps": [
+        { "id": "pause", "title": "Don’t rush.", "prompt": "When must you decide? Is there time to pause before committing?" },
+        { "id": "facts", "title": "Look at all the facts.", "prompt": "What do you know, what are you assuming, and what do you still need to find out?" },
+        { "id": "experts", "title": "Consult experts.", "prompt": "Whose experience or knowledge would help? What have they advised?" },
+        { "id": "people", "title": "Who is affected?", "prompt": "Who benefits, who bears the costs, and who needs to be consulted?" },
+        { "id": "experience", "title": "Think about past experiences.", "prompt": "What similar situations have you encountered? Which lessons apply here?" },
+        { "id": "outcomes", "title": "What’s the likely outcome?", "prompt": "What options do you have, and what are the probable consequences of each?" },
+        { "id": "luck", "title": "Consider the impact of luck (good and bad).", "prompt": "What is outside your control? What could go better or worse than expected?" },
+        { "id": "clarity", "title": "Be clearheaded when deciding.", "prompt": "Are you ready to decide? Could strong emotions, pressure, or fatigue be affecting your judgment?" }
+      ]
+    },
+    {
+      "id": "authenticity-growth",
+      "version": 1,
+      "kind": "reflection",
+      "name": "Authenticity & Growth",
+      "description": "Explore who you are becoming. Rigid definitions of authenticity can limit growth; use three perspectives to examine your habits without abandoning what matters to you.",
+      "sourceNote": "Herminia Ibarra, as attributed in the supplied slide. The reflection prompts are original adaptations for Shiori.",
+      "steps": [
+        { "id": "identity", "title": "Being true to yourself", "prompt": "Which parts of your identity matter in this situation? You may act differently across roles and grow through new experiences. Are you holding onto a familiar role or habit that you may have outgrown?" },
+        { "id": "expression", "title": "Aligning feelings, words and actions", "prompt": "What are you feeling, and what would be constructive to express? Authenticity need not mean sharing every thought or feeling immediately. What needs more reflection, and what boundaries would help you communicate responsibly?" },
+        { "id": "values", "title": "Making values-based choices", "prompt": "Which values guide you here? Could a familiar interpretation of those values, shaped by a previous role or experience, be unhelpful now? How could you honor the value while trying a different approach?" }
+      ]
+    },
+    {
+      "id": "option-comparison",
+      "version": 1,
+      "layout": "comparison",
+      "name": "Option Comparison Board",
+      "description": "Lay out your alternatives side by side. Explore benefits, drawbacks, uncertainties and people affected, then decide what matters to you.",
+      "steps": [
+        { "id": "context", "title": "What matters most in this decision?", "prompt": "Consider your goals, constraints and what a good outcome would look like." }
+      ]
+    }
+  ]
+}

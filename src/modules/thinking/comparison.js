@@ -1,0 +1,17 @@
+import { COMPARISON_FIELDS } from './comparison-domain.js';
+import { escapeHtml as html } from '../../ui/html.js';
+
+export function renderComparisonBoard(entry) {
+  const board = entry.comparison; const context = entry.method.steps[0];
+  return `<section class="comparison-board" aria-label="Option comparison board">
+    <div class="comparison-context"><label class="field" for="comparison-context">${html(context.title)} (optional)<textarea id="comparison-context" data-answer="${html(context.id)}" maxlength="20000" rows="2" placeholder="${html(context.prompt)}">${html(entry.answers[context.id])}</textarea></label></div>
+    <div class="comparison-toolbar"><div><h2>Put your options side by side.</h2><p>${board.options.length} of 6 options. Compare the same four perspectives for each. Scroll across to see more.</p></div><button type="button" class="button secondary" data-action="comparison-add" ${board.options.length >= 6 ? 'disabled' : ''}>Add option</button></div>
+    <div class="comparison-columns" tabindex="0" role="region" aria-label="Options side by side, scroll horizontally to compare">${board.options.map((option, index) => `<article class="comparison-option" data-comparison-option="${option.id}" data-preferred="${board.preferredId === option.id}">
+      <div class="comparison-option-top"><span>Option ${index + 1}</span><button class="text-button" type="button" data-action="comparison-remove" data-option-id="${option.id}" aria-label="Remove option ${index + 1}" ${board.options.length <= 2 ? 'disabled' : ''}>Remove</button></div>
+      <label class="field comparison-name" for="comparison-${option.id}-name">Option name (optional)<input id="comparison-${option.id}-name" data-option-id="${option.id}" data-comparison-field="name" value="${html(option.name)}" maxlength="120" placeholder="For example: Stay in my current role"></label>
+      <button type="button" class="button secondary comparison-prefer" data-action="comparison-prefer" data-option-id="${option.id}" aria-pressed="${board.preferredId === option.id}" aria-label="Mark option ${index + 1} as preferred">${board.preferredId === option.id ? 'Your preference' : 'Mark as preferred'}</button>
+      ${COMPARISON_FIELDS.map(field => `<div class="comparison-criterion comparison-${field.id}"><label class="field" for="comparison-${option.id}-${field.id}">${field.label}<textarea id="comparison-${option.id}-${field.id}" data-option-id="${option.id}" data-comparison-field="${field.id}" maxlength="2000" rows="4" placeholder="${html(field.prompt)}">${html(option[field.id])}</textarea></label></div>`).join('')}
+    </article>`).join('')}</div>
+    <p class="comparison-help">Your preference is yours to choose. This board does not score or rank the options. Every field is optional.</p>
+    <section class="worksheet-outcomes" aria-labelledby="comparison-outcomes"><h2 id="comparison-outcomes">What stands out to you?</h2><div class="outcome-grid"><div class="outcome-card"><label class="field" for="decision-choice">Your decision (optional)<textarea id="decision-choice" data-field="decision" maxlength="20000" rows="4">${html(entry.decision)}</textarea></label></div><div class="outcome-card"><label class="field" for="decision-next">Your next action (optional)<textarea id="decision-next" data-field="nextAction" maxlength="20000" rows="4">${html(entry.nextAction)}</textarea></label></div></div></section></section>`;
+}
