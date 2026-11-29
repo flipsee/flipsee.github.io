@@ -1,0 +1,3 @@
+:root { --shell-surface:#fcfbf8; --shell-highlight:#f1edf7 }
+:root[data-theme=dark] { --shell-surface:#202321; --shell-highlight:#292635 }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important } }
