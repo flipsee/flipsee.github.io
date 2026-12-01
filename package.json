@@ -5,8 +5,12 @@
   "type": "module",
   "engines": { "node": ">=22.13.0" },
   "scripts": {
+    "prestart": "node scripts/pwa-build.mjs",
     "start": "node scripts/serve.js",
     "start:accounts": "node server.js",
-    "test": "node --test"
+    "pwa:build": "node scripts/pwa-build.mjs",
+    "pwa:check": "node scripts/pwa-build.mjs --check",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.mjs"
   }
 }

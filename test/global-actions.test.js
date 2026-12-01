@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGlobalActionGuard } from '../src/shell/global-actions.js';
+import { createGlobalActionGuard, hasOpenDialog } from '../src/shell/global-actions.js';
+
+test('modal detection includes feature and global dialogs', () => {
+  let open = null;
+  const document = { querySelector(selector) { assert.equal(selector, 'dialog[open]'); return open; } };
+  assert.equal(hasOpenDialog(document), false);
+  for (const id of ['settings', 'workspace-backup-dialog', 'pwa-install-dialog']) {
+    open = { id }; assert.equal(hasOpenDialog(document), true);
+  }
+});
 
 test('global actions flush drafts before opening and serialize asynchronous preparation', async () => {
   const events = []; let finish;

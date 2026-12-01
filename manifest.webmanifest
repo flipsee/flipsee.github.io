@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Shiori — A little room to think",
+  "short_name": "Shiori",
+  "description": "A quiet place for thinking, learning, everyday tools, and focus routines. Available offline after your first visit.",
+  "lang": "en",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#f6f5f1",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/shiori-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/shiori-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/shiori-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Thinking & Decisions", "url": "./#/thinking" },
+    { "name": "Learning", "url": "./#/learning" },
+    { "name": "Timers & Routines", "url": "./#/timers" }
+  ]
+}

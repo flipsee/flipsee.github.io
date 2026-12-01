@@ -2,12 +2,15 @@ import { createWorkspaceRepository } from './shared/storage/workspace-repository
 import { connectWorkspaceBackup } from './shell/workspace-backup.js';
 import { createRouter } from './shell/router.js';
 import { mountUtilities } from './modules/utilities/utilities.js';
-import { createGlobalActionGuard } from './shell/global-actions.js';
+import { createGlobalActionGuard, hasOpenDialog } from './shell/global-actions.js';
+import { mountTimers } from './modules/timers/timers.js';
+import { connectPwa } from './shell/pwa.js';
 
 // Shiori composition root. Feature controllers mount once; routes activate/deactivate them.
 const $ = id => document.getElementById(id);
 const repository = createWorkspaceRepository();
 const utilities = mountUtilities({ root: $('utilities-page') });
+const timers = mountTimers({ root: $('timers-page'), mini: $('timer-mini'), repository });
 let learning; let mounting; let thinking; let currentRoute;
 let theme = 'system';
 const media = globalThis.matchMedia?.('(prefers-color-scheme: dark)');
@@ -28,7 +31,7 @@ async function ensureLearning() {
 }
 
 const globalActions = createGlobalActionGuard({
-  isBlocked: () => backup.busy || $('workspace-backup-dialog').open || (learning && !learning.canLeave()),
+  isBlocked: () => backup.busy || hasOpenDialog() || !timers.canLeave() || (learning && !learning.canLeave()),
   flush: () => currentRoute?.startsWith('/thinking') && thinking ? thinking.beforeLeave() : true,
   onStatus: status
 });
@@ -36,6 +39,7 @@ const backup = connectWorkspaceBackup({ repository, onStatus: status, requestOpe
   theme = result.data.preferences.appearance; appearance();
   if (learning) await learning.reload();
   thinking?.resetTransient();
+  await timers.afterRestore();
   if (currentRoute?.startsWith('/thinking')) {
     // Restored backups may remove the worksheet currently displayed.
     thinking.deactivate();
@@ -46,7 +50,7 @@ const backup = connectWorkspaceBackup({ repository, onStatus: status, requestOpe
 
 const router = createRouter({
   async beforeLeave() {
-    if (globalActions.busy || backup.busy || $('workspace-backup-dialog').open || (learning && !learning.canLeave())) {
+    if (globalActions.busy || backup.busy || hasOpenDialog() || !timers.canLeave() || (learning && !learning.canLeave())) {
       status('Finish the current save or close the open dialog before navigating.'); return false;
     }
     if (currentRoute?.startsWith('/thinking') && thinking && !await thinking.beforeLeave()) return false;
@@ -56,11 +60,12 @@ const router = createRouter({
     currentRoute = route;
     learning?.deactivate();
     thinking?.deactivate();
-    for (const id of ['home-page', 'thinking-page', 'utilities-page', 'lab-page', 'freekick-page', 'site-message', 'app-shell']) $(id).hidden = true;
+    timers.deactivate();
+    for (const id of ['home-page', 'thinking-page', 'utilities-page', 'timers-page', 'lab-page', 'freekick-page', 'site-message', 'app-shell']) $(id).hidden = true;
     $('freekick-frame').removeAttribute('src');
     document.body.dataset.route = route === '/learning' ? 'learning' : 'shell';
     for (const link of document.querySelectorAll('.shiori-nav a')) {
-      const selected = link.dataset.route === route || (['/lab', '/thinking', '/utilities'].includes(link.dataset.route) && route.startsWith(link.dataset.route + '/'));
+      const selected = link.dataset.route === route || (['/lab', '/thinking', '/utilities', '/timers'].includes(link.dataset.route) && route.startsWith(link.dataset.route + '/'));
       if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
     }
     document.title = `${route === '/' ? 'A little room to think' : route === '/learning' ? 'Learning' : route === '/utilities' ? 'Work & Dev Utilities' : route.startsWith('/thinking') ? 'Thinking & Decisions' : route.startsWith('/lab') ? 'Test Lab' : 'Page not found'} · Shiori`;
@@ -72,8 +77,8 @@ const router = createRouter({
         }
         await thinking.activate(route);
         if (route === '/thinking/picker') {
-          document.title = 'Quick Decision Picker · Shiori';
-          status('Quick Decision Picker · Your choices stay in page memory and clear on reload.');
+          document.title = 'Quick Pick · Shiori';
+          status('Quick Pick · Your choices stay in page memory and clear on reload.');
         } else status('Thinking & Decisions · Saved in this browser. Export your decisions for safekeeping.');
       } catch (error) {
         $('thinking-page').hidden = true;
@@ -92,6 +97,9 @@ const router = createRouter({
     } else if (route === '/utilities' || route.startsWith('/utilities/')) {
       utilities.activate(route);
       status('Work & Dev Utilities · Text is processed in this browser and is not saved.');
+    } else if (route === '/timers' || route.startsWith('/timers/')) {
+      await timers.activate(route);
+      status('Timers & Routines · Saved routines are included in workspace backups.');
     } else if (route === '/') {
       $('home-page').hidden = false; $('home-title').focus();
     } else if (route === '/lab') {
@@ -121,10 +129,11 @@ async function updateWorkspace() {
   try {
     const result = await repository.session();
     theme = result.data.preferences.appearance; appearance();
-    status(currentRoute === '/thinking/picker' ? 'Quick Decision Picker · Your choices stay in page memory and clear on reload.' : 'Saved on this device · No account needed. Keep a backup for safekeeping.');
+    status(currentRoute === '/thinking/picker' ? 'Quick Pick · Your choices stay in page memory and clear on reload.' : 'Saved on this device · No account needed. Keep a backup for safekeeping.');
     if (currentRoute === '/learning') await learning?.refresh();
   } catch (error) { status(error.message); }
 }
 globalThis.addEventListener('focus', updateWorkspace);
 await updateWorkspace();
 await router.start();
+connectPwa({ requestOpen: open => globalActions.run(open) });

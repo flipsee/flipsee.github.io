@@ -16,7 +16,8 @@ export function createStaticApplication({ root, basePath = '' }) {
       if (base && !pathname.startsWith(base + '/')) { response.writeHead(404).end(); return; }
       pathname = pathname.slice(base.length);
       if (pathname === '/') pathname = '/index.html';
-      const allowed = ['/index.html', '/styles.css', '/freekick.html'].includes(pathname)
+      const allowed = ['/index.html', '/styles.css', '/freekick.html', '/manifest.webmanifest', '/service-worker.js'].includes(pathname)
+        || /^\/icons\/[a-z0-9-]+\.png$/.test(pathname)
         || /^\/src\/[a-z0-9/-]+\.js$/.test(pathname)
         || /^\/styles\/[a-z0-9-]+\.css$/.test(pathname)
         || /^\/data\/[a-z0-9-]+\.json$/.test(pathname)
@@ -28,8 +29,8 @@ export function createStaticApplication({ root, basePath = '' }) {
         ? "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'self'"
         : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
       const content = await readFile(file);
-      const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' }[extname(file)];
-      response.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` });
+      const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' }[extname(file)];
+      response.writeHead(200, { 'Content-Type': type === 'image/png' ? type : `${type}; charset=utf-8` });
       response.end(request.method === 'HEAD' ? undefined : content);
     } catch { response.writeHead(404).end('Not found'); }
   });
