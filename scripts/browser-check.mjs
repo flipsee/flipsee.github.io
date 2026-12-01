@@ -8,7 +8,8 @@ import { createStaticApplication } from '../server/static-app.js';
 
 // Optional real-browser regression check; no browser package or download is required.
 const executable = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium', '/usr/bin/google-chrome'].find(path => path && existsSync(path));
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/opt/google/chrome/google-chrome'].find(path => path && existsSync(path));
 if (!executable) throw new Error('Set CHROME_PATH to an installed Chromium browser.');
 const root = resolve(import.meta.dirname, '..');
 const temporaryRoot = resolve(tmpdir());
@@ -17,18 +18,27 @@ const server = createStaticApplication({ root, basePath: '/shiori' });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+  '--no-sandbox', '--disable-dev-shm-usage',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
 let socket;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 try {
   const endpoint = await new Promise((resolve, reject) => {
     let output = '';
-    const timer = setTimeout(() => reject(new Error('Browser debugging endpoint did not start.')), 15000);
+    let settled = false;
+    const timer = setTimeout(() => reject(new Error(`Browser debugging endpoint did not start.\nExecutable: ${executable}\nBrowser output:\n${output.trim() || '(none)'}`)), 15000);
     browser.on('error', reject);
+    browser.on('exit', code => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        reject(new Error(`Chromium exited before the debugging endpoint started (code ${code}).\nExecutable: ${executable}\nBrowser output:\n${output.trim() || '(none)'}`));
+      }
+    });
     browser.stderr.on('data', chunk => {
       output += chunk;
       const match = output.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-      if (match) { clearTimeout(timer); resolve(match[1]); }
+      if (match) { settled = true; clearTimeout(timer); resolve(match[1]); }
     });
   });
   socket = new WebSocket(endpoint);
