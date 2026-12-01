@@ -16,6 +16,7 @@ import { parseTags } from '../../domain/tags.js';
 import { resetDifficulty } from '../../domain/difficult-cards.js';
 import { encouragingRating } from '../../ui/study-copy.js';
 import { connectMobileNavigation } from '../../ui/mobile-navigation.js';
+import { hasOpenDialog } from '../../shell/global-actions.js';
 
 // Composition root: bind UI modules once, coordinate saves, then render confirmed state.
 // Keep business rules in domain/ and SQL/authentication in server/, not event callbacks.
@@ -97,7 +98,7 @@ export async function mountLearning({ repository, loadSamples = loadSampleDecks,
     renderApp(state); updateReadAloud();
     $('account-kids-mode').hidden = state.preferences.kidsMode !== true;
     const mode = state.preferences.autoRead;
-    if (autoRead && changed && card && state.view === 'study' && !document.hidden && !dialogs.some(id => $(id).open)
+    if (autoRead && changed && card && state.view === 'study' && !document.hidden && !hasOpenDialog()
       && (mode === 'both' || mode === (state.session.revealed ? 'answers' : 'questions'))) {
       reader.toggle(cardText(card, state.session.revealed), document.documentElement.lang, state.preferences);
     }
@@ -367,7 +368,7 @@ export async function mountLearning({ repository, loadSamples = loadSampleDecks,
     }, 'import-error');
   });
   document.addEventListener('keydown', event => {
-    if (!active || !state || busy || state.resting || dialogs.some(id => $(id).open) || state.view !== 'study' || event.ctrlKey || event.metaKey || event.altKey || ['INPUT', 'TEXTAREA', 'BUTTON', 'A', 'SELECT', 'SUMMARY'].includes(event.target.tagName)) return;
+    if (!active || !state || busy || state.resting || hasOpenDialog() || state.view !== 'study' || event.ctrlKey || event.metaKey || event.altKey || ['INPUT', 'TEXTAREA', 'BUTTON', 'A', 'SELECT', 'SUMMARY'].includes(event.target.tagName)) return;
     if (event.code === 'Space') { event.preventDefault(); flip(); }
     if (!event.repeat && event.key === '1') rate('again');
     if (!event.repeat && event.key === '2') rate('okay');
@@ -375,7 +376,7 @@ export async function mountLearning({ repository, loadSamples = loadSampleDecks,
   });
   /** Refresh local time/other-tab revisions only while Learning is active and drafts are safe. */
   async function refresh() {
-    if (!active || !state || busy || document.hidden || dialogs.some(id => $(id).open)) return;
+    if (!active || !state || busy || document.hidden || hasOpenDialog()) return;
     await perform(async () => {
       const result = await repository.session();
       if (result.user.id !== user.id || result.revision !== revision) {
@@ -408,7 +409,7 @@ export async function mountLearning({ repository, loadSamples = loadSampleDecks,
   finally { setBusy(false); }
   return {
     async activate() { active = true; $('app-shell').hidden = false; await refresh(); render(); if (!timer) timer = setInterval(refresh, 30_000); },
-    canLeave() { return !busy && !dialogs.some(id => $(id).open); },
+    canLeave() { return !busy && !hasOpenDialog(); },
     deactivate() {
       active = false; clearInterval(timer); timer = null; reader.stop(); speechContext = ''; closeMobileNavigation(); $('notice').hidden = true;
       $('app-shell').hidden = true;

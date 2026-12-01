@@ -2,6 +2,7 @@ import { validateAccountData } from '../../domain/account-data.js';
 import { validatePreferences } from '../../domain/preferences.js';
 import { STUDY_MODES } from '../../domain/study-session.js';
 import { validateDecision } from '../../modules/thinking/domain.js';
+import { validateRoutine } from '../../modules/timers/domain.js';
 
 export const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
 const validTime = value => Number.isFinite(value) && value >= 0 && value <= 8.64e15;
@@ -20,10 +21,15 @@ export function validateWorkspace(workspace) {
   const deckIds = data.decks.map(deck => deck.id);
   const cardIds = data.decks.flatMap(deck => deck.cards.map(card => card.id));
   if (new Set(deckIds).size !== deckIds.length || new Set(cardIds).size !== cardIds.length) invalid();
-  if (!only(shared, ['favorites', 'history', 'worksheets', 'pickers'])
+  if (!only(shared, ['favorites', 'history', 'worksheets', 'pickers', 'routines'])
     || !['favorites', 'history', 'worksheets', 'pickers'].every(key => Array.isArray(shared[key]))) invalid();
   shared.worksheets.forEach(validateDecision);
   if (new Set(shared.worksheets.map(item => item.id)).size !== shared.worksheets.length) invalid();
+  if (shared.routines !== undefined) {
+    if (!Array.isArray(shared.routines) || shared.routines.length > 100) invalid();
+    shared.routines.forEach(item => { validateRoutine(item); if (item.id === undefined || item.revision === undefined) invalid(); });
+    if (new Set(shared.routines.map(item => item.id)).size !== shared.routines.length) invalid();
+  }
   let previous = 0;
   for (const event of events) {
     if (!only(event, ['id', 'deckId', 'deckName', 'cardId', 'question', 'type', 'rating', 'reviewedAt', 'day', 'isNew'])

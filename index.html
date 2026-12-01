@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="A quiet place for thinking, learning, everyday tools, and focus routines.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Shiori">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/shiori-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <title>Shiori — A little room to think</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="src/app.js"></script>
@@ -12,26 +19,30 @@
   <header class="shiori-header">
     <a class="shiori-brand" href="#/" aria-label="Shiori home"><span class="shiori-mark" aria-hidden="true">栞</span> shiori <small>A little room to think.</small></a>
     <nav class="shiori-nav" aria-label="Main navigation">
-      <a href="#/" data-route="/">Home</a><a href="#/thinking" data-route="/thinking">Thinking</a><a href="#/learning" data-route="/learning">Learning</a><a href="#/utilities" data-route="/utilities">Utilities</a><a href="#/lab" data-route="/lab">Test Lab</a>
+      <a href="#/" data-route="/">Home</a><a href="#/thinking" data-route="/thinking">Thinking</a><a href="#/learning" data-route="/learning">Learning</a><a href="#/utilities" data-route="/utilities">Utilities</a><a href="#/timers" data-route="/timers">Timers</a><a href="#/lab" data-route="/lab">Test Lab</a>
     </nav>
+    <div id="timer-mini" class="timer-mini" role="group" aria-label="Active timer" hidden></div>
     <div id="learning-actions" class="workspace-actions" role="group" aria-label="Workspace actions">
       <button id="workspace-settings" class="button secondary" type="button">Settings</button>
       <button id="workspace-backup" class="button secondary" type="button">Backup / restore</button>
+      <button id="pwa-install" class="button secondary" type="button" hidden>Install app</button>
     </div>
   </header>
   <p id="workspace-status" class="workspace-status" role="status" aria-live="polite">Opening local workspace…</p>
+  <div class="pwa-status"><p id="pwa-notice" role="status" hidden></p><button id="pwa-retry" class="text-button" type="button" hidden>Retry</button></div>
   <main id="home-page" class="home-page" aria-labelledby="home-title">
     <div class="home-intro"><p class="eyebrow">YOUR PERSONAL TRAIL MARKER</p><h1 id="home-title" tabindex="-1">Make room for<br>what matters.</h1><p>A quiet place to think things through, keep learning, and make everyday decisions a little easier. Where would you like to begin?</p></div>
     <div class="intent-grid">
-      <section class="intent-card"><span class="intent-number">01 / THINK</span><h2>Thinking &amp; Decisions</h2><p>Find a clearer way forward with guided frameworks and space to reflect.</p><a class="button secondary" href="#/thinking">Explore methods <span aria-hidden="true">↗</span></a></section>
+      <section class="intent-card"><span class="intent-number">01 / THINK</span><h2>Thinking &amp; Decisions</h2><p>Think it through, compare your options, or let chance help you choose.</p><div class="intent-actions"><a class="button secondary" href="#/thinking">Explore decision tools <span aria-hidden="true">↗</span></a><a class="intent-shortcut" href="#/thinking/picker">Quick Pick</a></div></section>
       <section class="intent-card available"><span class="intent-number">02 / LEARN</span><h2>Learning &amp; Retention</h2><p>A few cards, a little practice. Build understanding that stays with you.</p><a class="button primary" href="#/learning">Open Learning <span aria-hidden="true">↗</span></a></section>
       <section class="intent-card"><span class="intent-number">03 / MAKE</span><h2>Work &amp; Dev Utilities</h2><p>HTML / URL and Base64 encoding, JSON formatting, and Unix timestamp conversion. Small, focused tools to get back to your work.</p><a class="button secondary" href="#/utilities">Open utilities</a></section>
-      <section class="intent-card"><span class="intent-number">04 / CHOOSE</span><h2>Life &amp; Quick Pickers</h2><p>Let a small nudge help you choose what to eat or what to try next.</p><span class="coming-soon">Coming later</span></section>
+      <section class="intent-card"><span class="intent-number">04 / TIME</span><h2>Timers &amp; Routines</h2><p>Make time to focus, move, or pause.</p><a class="button secondary" href="#/timers">Open timers <span aria-hidden="true">↗</span></a></section>
     </div>
     <footer class="home-footnote"><span>Saved in this browser. No account needed.<br>Keep a backup for another device or a fresh start.</span><a href="#/lab">Curious? Explore the Test Lab ↗</a></footer>
   </main>
   <main id="thinking-page" class="thinking-page" aria-labelledby="thinking-title" hidden></main>
   <main id="utilities-page" class="utilities-page" aria-labelledby="utilities-title" hidden></main>
+  <main id="timers-page" class="timers-page" aria-labelledby="timers-title" hidden></main>
   <main id="lab-page" class="lab-page" aria-labelledby="lab-title" hidden>
     <p class="eyebrow">SPACE TO EXPERIMENT</p><h1 id="lab-title" tabindex="-1">Test Lab</h1><p class="lab-intro">Small experiments, playful ideas, and things worth trying.</p>
     <section class="intent-card"><span class="intent-number">EXPERIMENT / 01</span><h2>Free Kick Lab</h2><p>Find your perfect curve. Explore how power, angle and spin shape a football's flight.</p><a class="button primary" href="#/lab/freekick">Open Free Kick <span aria-hidden="true">↗</span></a></section>
@@ -218,7 +229,7 @@
   </dialog>
   <dialog id="workspace-backup-dialog" class="backup-dialog" aria-labelledby="workspace-backup-title">
     <div class="dialog-heading"><h2 id="workspace-backup-title">Keep your place.</h2><button id="close-workspace-backup" type="button" class="icon-button" aria-label="Close backup and restore">×</button></div>
-    <p>Download your complete Shiori workspace: cards, images, schedules, preferences, review history, rewards, saved study position and decision worksheets. Browser data belongs to this browser and site address; clearing it removes your workspace.</p>
+    <p>Download your complete Shiori workspace: cards, images, schedules, preferences, review history, rewards, saved study position, decision worksheets and saved routines. Browser data belongs to this browser and site address; clearing it removes your workspace.</p>
     <button id="download-workspace" class="button primary" type="button">Download workspace backup</button>
     <hr>
     <label class="field" for="restore-workspace-file">Restore a Shiori JSON backup<input id="restore-workspace-file" type="file" accept=".json,application/json" aria-describedby="workspace-restore-help"></label>
@@ -228,5 +239,12 @@
     <p id="workspace-backup-error" class="form-error" role="alert"></p>
   </dialog>
   <div class="toast" id="notice" role="status" hidden></div>
+  <dialog id="pwa-install-dialog" class="pwa-install-dialog" aria-labelledby="pwa-install-title">
+    <div class="dialog-heading"><h2 id="pwa-install-title">Keep Shiori close.</h2><button id="pwa-install-close" class="icon-button" type="button" aria-label="Close installation help">×</button></div>
+    <p>Install Shiori for its own window and a shortcut on your home screen or desktop.</p>
+    <p><strong>Chrome or Edge:</strong> choose the install icon in the address bar, or open the browser menu and choose Install Shiori / Install app.</p>
+    <p><strong>iPhone or iPad:</strong> open Shiori in Safari, tap Share, then Add to Home Screen. On a Mac, use Safari’s File → Add to Dock where available.</p>
+    <p class="settings-help">Once offline setup finishes, your tools and saved workspace work without a connection. Installation options depend on your browser. Keep a workspace backup for another device or a fresh start.</p>
+  </dialog>
 </body>
 </html>

@@ -15,7 +15,7 @@ export function createQuickPicker() {
     activate(root) {
       leave();
       root.innerHTML = `<a class="quick-back" href="#/thinking">Thinking &amp; Decisions</a><p class="eyebrow">LESS OVERTHINKING. MORE DOING.</p>
-        <h1 id="thinking-title" tabindex="-1">Quick Decision Picker</h1>
+        <h1 id="thinking-title" tabindex="-1">Quick Pick</h1>
         <p class="thinking-intro quick-intro">A little stuck? Put your possibilities on the table. Let a little chance give you a nudge.</p>
         <form id="quick-picker" class="quick-picker">
         <div class="quick-picker-inputs"><div class="quick-panel-heading"><h2>The possibilities</h2><button class="text-button" type="button" data-pick="clear">Clear</button></div>

@@ -1,5 +1,5 @@
 import { UTILITY_TOOLS } from '../modules/utilities/catalog.js';
-const ROUTES = new Set(['/', '/thinking', '/thinking/picker', '/learning', '/utilities', '/lab', '/lab/freekick', ...UTILITY_TOOLS.map(tool => '/utilities/' + tool.id)]);
+const ROUTES = new Set(['/', '/thinking', '/thinking/picker', '/learning', '/utilities', '/timers', '/timers/focus', '/timers/stopwatch', '/timers/routine', '/lab', '/lab/freekick', ...UTILITY_TOOLS.map(tool => '/utilities/' + tool.id)]);
 
 export function routeFromHash(hash) {
   const route = hash.replace(/^#/, '') || '/';

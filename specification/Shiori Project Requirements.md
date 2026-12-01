@@ -2,7 +2,7 @@
 
 > **Shiori (*栞*)**: Meaning both *bookmark* and *trail marker*—a calm, local-first personal command center for structured thinking, lifelong learning, daily utilities, and friction-free decisions.
 
-Revision: 2026-11-27 — Browser-local MVP; Option Comparison Board, guided thinking trail/summary canvas and animated Quick Decision Picker implemented alongside utilities and global settings/backup; optional backend after MVP. See the [requirements review](Shiori%20Requirements%20Review.md) for the implementation gap and migration decisions. The [codebase specification](Codebase%20Requirements%20Specification.md) describes existing Still behavior; this document defines the Shiori target.
+Revision: 2026-11-30 — Browser-local MVP; Quick Pick consolidated under Thinking & Decisions with a homepage shortcut; Option Comparison Board, guided thinking trail/summary canvas and animated Quick Pick implemented alongside utilities and global settings/backup; optional backend after MVP. See the [requirements review](Shiori%20Requirements%20Review.md) for the implementation gap and migration decisions. The [codebase specification](Codebase%20Requirements%20Specification.md) describes existing Still behavior; this document defines the Shiori target.
 
 ---
 
@@ -70,11 +70,12 @@ shiori/
 ## 4. Functional Requirements
 
 ### 4.1 Global Shell & Navigation
-* **Homepage Dashboard:** Clean layout grouped into four intent-based zones:
+* **Homepage Dashboard:** Clean layout grouped into four intent-based zones in a responsive 2 × 2 desktop grid:
   1. *Thinking & Decisions* (Trail Markers)
   2. *Learning & Retention* (Bookmarks)
   3. *Work & Dev Utilities*
-  4. *Life & Quick Pickers*
+  4. *Timers & Routines* (Focus, move, or pause)
+* **Decision navigation:** Thinking & Decisions contains guided frameworks, comparison boards and Quick Pick. Its homepage card offers **Explore decision tools** and a smaller **Quick Pick** shortcut to `#/thinking/picker`. Use **Quick Pick** as the feature name and **Make a quick pick** as the action. Saved lists and everyday presets extend Quick Pick rather than introducing a separate homepage category.
 * **Quick Triage / Search (`Ctrl+K` / `Cmd+K`):** Instant fuzzy search across all frameworks, flashcard decks, utilities, and saved history logs.
 * **Pinned Favorites:** Ability to pin 3–4 frequently used tools (e.g., Base64, Lunch Picker) to the top bar.
 * **Unified History / Log:** Searchable archive of past decision exercises and reflections across all frameworks.
@@ -107,7 +108,7 @@ shiori/
 
 ---
 
-### 4.2.1 Quick Decision Picker
+### 4.2.1 Quick Pick
 
 * **Purpose & entry points:** Offer **Think it through** and **Make a quick pick** on the Thinking landing page. The picker opens at `#/thinking/picker`, with direct links, reload and normal Back/Forward support. Describe it as **For quick, low-stakes choices** and keep guided frameworks a click away. It is a random selection, not a recommendation based on the options' merits.
 * **Inputs:** Optional question (up to 160 characters) and 2–50 distinct options, one per line, up to 120 characters per option and 10,000 input characters total. Trim options and ignore blank lines. Deduplicate case-insensitively after Unicode normalization, keeping the first label, and disclose this behavior. Display validation errors without losing input.
@@ -118,7 +119,7 @@ shiori/
 * **Privacy & lifecycle:** Question, options, exclusions, results and reflection live only in page memory; retain them when navigating within the current page session, clear them on reload, and exclude them from storage, backups, worksheet history and synchronization. Picking never creates a worksheet or changes Learning progress. Leaving during a reveal must not cause delayed writes or navigation; restore clears transient picker state. Existing worksheet draft/save guards remain in force when navigating to the picker.
 * **Visible animation preference (2026-11-27):** Show an **Animate draws** switch above the main action with an explicit On/Off explanation. Initially follow the device's reduced-motion setting; explain when that preference disables animation. Allow explicit opt-in to animation even when the device requests reduced motion, and retain the user's choice only for the current page session. Turning animation off mid-draw reveals the already selected outcome immediately. Device preference changes apply automatically only before an explicit choice. Label the primary action **Pick instantly** when animation is off. Disable the switch and explain when browser animation support is unavailable. Verify actual running card animations under emulated reduced motion after user opt-in.
 * **Stable viewport (2026-11-27):** Drawing and skipping must not scroll the page. Keep the idle/shuffling/result card area a fixed height, allow long content to scroll inside the card, reserve space for secondary controls and reflection, and suppress scroll anchoring inside the stage. Hidden reflection space must remain inert and excluded from assistive navigation. Restore keyboard focus without scrolling. Verify page scroll position, stage height and primary button position across animation frames on desktop and mobile, including natural completion and Skip animation. Users must remain free to scroll manually.
-* **First-version scope:** Equal chances, one result, editable coin-flip preset, temporary exclusions and optional reflection. Saved lists, weighted chances, multiple picks without replacement and reuse in Life & Quick Pickers are future extensions.
+* **First-version scope:** Equal chances, one result, editable coin-flip preset, temporary exclusions and optional reflection. Saved lists, weighted chances, multiple picks without replacement and everyday presets within Quick Pick are future extensions.
 * **Acceptance checks:** Verify boundaries/duplicates, exclusions, deterministic rejection-sampling tests, validation recovery, repeat picks, safe text rendering, preset/edit/clear, session retention/reload reset, direct-route navigation, keyboard/mobile/reduced-motion behavior, and no picker payload in a full workspace backup.
 * **Implementation & verification (2026-11-26):** Selection rules live in `src/modules/thinking/quick-pick.js`; transient UI/lifecycle state lives in `quick-picker.js`; `draw-sequence.js` coordinates cancellable shuffle/turn/reveal phases. The full automated suite passed 133 tests, including phase order, same-outcome skipping, cancellation isolation and immediate reduced-motion results. Installed-Chrome checks cover natural animation completion, Skip animation, blocked concurrent draws, navigation during a shuffle, keyboard focus recovery, picker routing, deduplication/exclusions, reflection retention, preset/edit/clear controls, reload reset, backup exclusion, mobile overflow and reduced motion, alongside existing app regression checks. Weighted picks, saved lists and multi-pick behavior remain out of scope.
 
@@ -157,7 +158,7 @@ shiori/
 
 ---
 
-### 4.5 Module 4: Life & Quick Pickers
+### 4.5 Planned Quick Pick extensions (within Thinking & Decisions)
 * **Flexible Randomizer Engine:** Single reusable UI supporting multiple customizable lists.
 * **Initial Lists (`data/pickers.json`):**
   * *What to Eat:* Customizable list of local spots, cuisines, or meal ideas.
@@ -173,9 +174,19 @@ shiori/
 
 ---
 
+### 4.7 Timers & Routines
+
+* **Navigation:** Add a fourth homepage card, **04 / TIME · Timers & Routines**, and a **Timers** navigation entry. Support `#/timers`, `#/timers/focus`, `#/timers/stopwatch` and `#/timers/routine`. A compact header timer opens the active tool and provides pause/resume across routes.
+* **Focus Timer:** Editable focus/short-break/long-break durations of 1–180 whole minutes, 1–12 focus rounds and a configurable long-break frequency. Default to 25/5/15 minutes, four focus rounds and a long break after four rounds. Automatic progression is opt-in; otherwise each completed phase waits for the user. Count naturally completed focus rounds, excluding skips.
+* **Stopwatch & Laps:** Upward clock, pause/resume and up to 500 laps with individual and cumulative times. Exclude paused time; retain laps across page navigation and tab reload until reset or replacement.
+* **Routine Timer:** Editable exercise, meditation and breathing presets. Support 1–20 named steps of 1–86,400 whole seconds, optional inhale/exhale/hold cues, and 1–99 repeats of the whole sequence. Provide step add/remove, automatic progression, local save/update/load/delete and explicit start. Support up to 100 saved routines; report failed or stale writes without losing the editor.
+* **Timing & lifecycle:** One active timer per tab, with confirmation before replacement/reset. Compute elapsed time from absolute timestamps, catch up after delayed callbacks, and wait at the next phase when auto-advance is off. Recover active state through tab-scoped session storage when available. Keep the clock running across routes, offer distraction-free view and Escape to exit, and honor reduced motion. Do not request notification permission until the user chooses notifications. Sound and notifications are optional, best-effort foreground/background alerts; browser/device suspension may delay them.
+* **Persistence:** Store saved routines in the canonical workspace and include them in validated full-workspace backups. Accept older backups without routines, reject malformed or duplicate routine entries atomically and increase restored routine revisions to reject stale writes. Keep running clocks/laps outside workspace backups. Backup restore replaces saved routines while preserving the current clock and detaching the editor from any saved revision.
+* **Verification:** Cover deadline catch-up, manual phase waits, pause/resume, skipped/completed focus counts, lap arithmetic, reload recovery, routine limits, stale writes and backup compatibility. Browser checks exercise entry points, persistent header controls, replacement cancellation, saved routines, real step transitions, reload and mobile layout.
+
 ## 5. Development Roadmap (Phased Rollout)
 
-**MVP release boundary:** Phases 1–3 deliver the browser-local product. Accounts, backend storage and automatic cross-device synchronization are post-MVP and optional. PWA installation/offline startup is also post-MVP; local persistence is required from Phase 1.
+**MVP release boundary:** Phases 1–3 deliver the browser-local product. Accounts, backend storage and automatic cross-device synchronization are post-MVP and optional. PWA installation/offline startup is implemented as Phase 4; local persistence is required from Phase 1.
 
 * **Phase 1 — Foundation & Core Thinking Tool**
   * Set up GitHub repository and GitHub Pages deployment.
@@ -187,10 +198,13 @@ shiori/
   * **Implemented:** Global Settings and full workspace Backup / restore access, with draft-save protection and refreshed views after restore.
   * Port/integrate existing **Flip Card** app into the unified shell.
 * **Phase 3 — Randomizers & Power Features**
-  * Build the customizable **Quick Picker / Randomizer** module.
+  * Extend **Quick Pick** within Thinking & Decisions with customizable saved lists and everyday presets.
   * Implement `Ctrl+K` Command Palette, favorites and unified history; verify global JSON Backup/Restore covers every MVP module before release.
 * **Phase 4 — Post-MVP Polish & Offline PWA**
-  * Add a Service Worker + `manifest.json` so Shiori can be installed as an offline Progressive Web App on mobile and desktop.
+  * **Implemented:** Relative `manifest.webmanifest`, standalone launch, 192/512-pixel and maskable icons, Apple touch icon, app shortcuts and browser-aware installation help. Support HTTPS/localhost and both domain-root and project-subpath hosting.
+  * **Offline bundle:** Generate `service-worker.js` with `npm run pwa:build` (also run automatically before `npm start`) and commit it with each app change. Precache the complete static app, including modules not visited yet, styles, static catalogs and Free Kick. Do not cache APIs, databases, arbitrary requests or personal payloads. Saved work remains in IndexedDB and full-workspace backups.
+  * **Lifecycle:** Report offline readiness, network state, setup failures/retry and waiting updates. Install each complete content-versioned bundle atomically; preserve the old offline version if installation fails. Allow updates to activate only after all old Shiori windows close; never force a reload or skip waiting. Clean only caches belonging to the same deployment scope. Installation help respects existing worksheet-save and modal guards.
+  * **Acceptance:** Verify manifest/installability and icon sizes, all precached asset URLs, failed-install recovery, scope-safe cleanup, excluded private requests, actual offline reload, first-use lazy modules, local save/reload and standalone Free Kick with HTTP caching disabled. Browser/device storage eviction still requires reconnecting; installation does not add cross-device sync or closed-app timer execution.
 * **Phase 5 — Post-MVP Optional Backend & Sync**
   * Offer optional accounts/server storage, explicit local-to-account onboarding, offline change synchronization, conflict handling and account recovery.
   * Preserve browser-only mode and static hosting. Validate disconnect, reconnect, deletion, duplicate prevention and migration behavior before enabling sync publicly.

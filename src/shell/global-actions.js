@@ -1,3 +1,8 @@
+/** All feature shortcuts and navigation share the same modal boundary. */
+export function hasOpenDialog(document = globalThis.document) {
+  return document.querySelector('dialog[open]') !== null;
+}
+
 /** Serialize global dialogs and flush drafts before allowing workspace-wide actions. */
 export function createGlobalActionGuard({ isBlocked, flush, onStatus }) {
   let opening = false;

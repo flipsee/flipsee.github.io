@@ -98,7 +98,8 @@ export function createApplication({ store, root, origin = '', secureCookies = fa
       }
       if (!['GET', 'HEAD'].includes(request.method)) throw failure(405, 'Method not allowed.');
       // New browser modules must fit this allowlist; never expose arbitrary workspace files.
-      const allowed = ['/', '/index.html', '/styles.css', '/freekick.html', '/test-lab/freekick.html'].includes(pathname)
+      const allowed = ['/', '/index.html', '/styles.css', '/freekick.html', '/test-lab/freekick.html', '/manifest.webmanifest', '/service-worker.js'].includes(pathname)
+        || /^\/icons\/[a-z0-9-]+\.png$/.test(pathname)
         || /^\/src\/[a-z0-9/-]+\.js$/.test(pathname)
         || /^\/styles\/[a-z0-9-]+\.css$/.test(pathname)
         || /^\/data\/[a-z0-9-]+\.json$/.test(pathname);
@@ -107,8 +108,9 @@ export function createApplication({ store, root, origin = '', secureCookies = fa
       if (!file.startsWith(root + sep)) throw failure(404, 'Not found.');
       let content;
       try { content = await readFile(file); } catch { throw failure(404, 'Not found.'); }
-      const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
-      response.writeHead(200, { 'Content-Type': `${types[extname(file)]}; charset=utf-8`, 'Cache-Control': 'no-store' });
+      const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
+      const type = types[extname(file)];
+      response.writeHead(200, { 'Content-Type': type === 'image/png' ? type : `${type}; charset=utf-8`, 'Cache-Control': 'no-store' });
       response.end(request.method === 'HEAD' ? undefined : content);
     } catch (error) {
       if (!error.status) console.error('Request failed:', error.message);

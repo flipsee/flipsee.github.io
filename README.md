@@ -1,6 +1,6 @@
 # Shiori
 
-A calm, browser-local home for thinking, learning and everyday tools. The current site includes guided decision/reflection worksheets, option comparison boards, a Quick Decision Picker, the flashcard Learning workspace, encoding and beautification utilities, a Unix timestamp converter, and a Test Lab containing Free Kick. Saved-list Life & Quick Pickers remain planned.
+A calm, browser-local home for thinking, learning and everyday tools. The current site includes guided decision/reflection worksheets, option comparison boards, Quick Pick, the flashcard Learning workspace, encoding and beautification utilities, a Unix timestamp converter, Timers & Routines, and a Test Lab containing Free Kick. Saved lists and everyday presets are planned extensions within Quick Pick.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ Use Node.js 22.13 or newer:
 npm start
 ```
 
-Open http://localhost:3000. No package installation, build, account or backend API is required. The command starts an allowlisted static file server; it does not open or modify the old account database.
+Open http://localhost:3000. No package installation, manual build, account or backend API is required. Startup refreshes the generated PWA bundle, then starts an allowlisted static file server; it does not open or modify the old account database.
 
 Use the same browser profile and address to return to saved work. Opening HTML directly through `file://` is unsupported; use an HTTP static host.
 
@@ -21,14 +21,16 @@ node scripts/browser-check.mjs
 
 The optional browser check uses an installed Chrome/Edge/Chromium (or `CHROME_PATH`), creates an isolated temporary browser profile, checks real IndexedDB and desktop/mobile navigation, and writes screenshots to ignored `.artifacts/`. It does not install a browser or touch your regular browser profile.
 
+GitHub Actions runs **Checks** on pushes and pull requests on Windows and Ubuntu, using Node.js 22 and an installed Chromium browser. It verifies the committed offline bundle with `npm run pwa:check`, runs `npm test`, then runs `npm run test:browser`. The PWA check reports stale generated files without rewriting them. To require these checks before merging, select both **Verify** checks in the repository's branch protection/ruleset settings. Workflow execution starts when these files are pushed to GitHub.
+
 ## Navigation
 
 | Route | Destination |
 | --- | --- |
-| `#/` | Shiori homepage, with four intent zones |
+| `#/` | Shiori homepage, with four intent zones and a direct Quick Pick shortcut |
 | `#/thinking` | Decision method selection and saved decisions |
 | `#/thinking/method/option-comparison` | Option comparison board introduction and creation |
-| `#/thinking/picker` | Quick Decision Picker for low-stakes choices |
+| `#/thinking/picker` | Quick Pick for low-stakes choices |
 | `#/thinking/method/eight-step-decision` | Method introduction, eight-step preview and Start a decision |
 | `#/thinking/decision/<id>` | Resume or review a saved worksheet |
 | `#/learning` | Learning: decks, Study and All cards |
@@ -37,12 +39,16 @@ The optional browser check uses an installed Chrome/Edge/Chromium (or `CHROME_PA
 | `#/utilities/web-codec`, `#/utilities/base64` | HTML / URL and Base64 encoding tools |
 | `#/utilities/json`, `#/utilities/markup` | JSON beautifier/validator and XML / HTML beautifier |
 | `#/utilities/timestamp` | Unix timestamp converter |
+| `#/timers` | Timers & Routines; opens the active timer's tool or Focus Timer |
+| `#/timers/focus` | Pomodoro focus sessions and short/long breaks |
+| `#/timers/stopwatch` | Stopwatch with individual and cumulative lap times |
+| `#/timers/routine` | Editable exercise, meditation and breathing routines |
 | `#/lab` | Test Lab experiment index |
 | `#/lab/freekick` | Free Kick simulator |
 
-Home, Thinking, Learning and Test Lab remain accessible from the shared navigation. Learning mounts once; leaving stops speech, closes the mobile deck panel and pauses its local refresh timer. Returning keeps the study position. Close a draft dialog before navigating; unsaved dialogs and in-flight saves block route changes. The simulation unloads when leaving Test Lab. `freekick.html` forwards old bookmarks to the lab route; the standalone simulation lives in `test-lab/freekick.html`.
+Home, Thinking, Learning, Utilities, Timers and Test Lab remain accessible from the shared navigation. Learning mounts once; leaving stops speech, closes the mobile deck panel and pauses its local refresh timer. Returning keeps the study position. Close a draft dialog before navigating; unsaved dialogs and in-flight saves block route changes. The simulation unloads when leaving Test Lab. `freekick.html` forwards old bookmarks to the lab route; the standalone simulation lives in `test-lab/freekick.html`.
 
-Settings and full workspace backup/restore are available in the header on every page. Settings includes a global appearance section and the existing Learning preferences. Opening either action first flushes pending Thinking edits; a failed save keeps the worksheet available for retry. Open dialogs and in-flight saves block competing actions and navigation. After restoring while viewing a Thinking worksheet, Shiori returns to the refreshed Thinking index, including when the backup removed that worksheet. Life & Quick Pickers remains a descriptive placeholder.
+Settings and full workspace backup/restore are available in the header on every page. Settings includes a global appearance section and the existing Learning preferences. Opening either action first flushes pending Thinking edits; a failed save keeps the worksheet available for retry. Open dialogs and in-flight saves block competing actions and navigation. After restoring while viewing a Thinking worksheet, Shiori returns to the refreshed Thinking index, including when the backup removed that worksheet.
 
 ## Local data and backups
 
@@ -52,11 +58,38 @@ IndexedDB database `shiori.workspace`, schema version 1, is the authoritative da
 - Rating changes, history, session position and completion rewards save in one IndexedDB transaction. UI advances only after commit; failed saves stay retryable.
 - Writes check a monotonically increasing revision. A stale tab gets a conflict rather than overwriting another tab. Use **Load latest data** to explicitly discard a draft and adopt the newest workspace. Active Learning checks local time/revisions every 30 seconds and on returning to the tab; these are local reads, not network polling.
 - **Backup / restore** downloads version-1 `shiori-workspace` JSON with all durable workspace fields, including embedded images. Backups are limited to 50 MB. Restore validates and previews first, then asks before atomically replacing the workspace. Download the current backup before replacing it. Restore failures leave saved data intact; a stale restore must be previewed again.
-- To move to another browser/device, download and restore a full workspace backup. No automatic sync is included. Browser-local persistence does not guarantee offline startup; installable/offline PWA support is later work.
+- To move to another browser/device, download and restore a full workspace backup. No automatic sync is included. Offline startup is available once the PWA status confirms setup has finished; browser data clearing or eviction may require another online visit.
+
+## Install and use offline
+
+Open Shiori online and wait for **Ready for offline use on this device**. The whole public app is downloaded, including lazy-loaded Thinking/Learning modules, utilities, timers, framework/sample-deck catalogs and Free Kick. You can then reload and use these tools offline, including saving to the local workspace. Installation is optional for offline access.
+
+Use **Install app** in the header or your browser's install action. Chrome/Edge can show a native prompt; the button also provides installation help when a native prompt is unavailable. On iPhone/iPad use Safari → Share → Add to Home Screen; on supported Macs use Safari → File → Add to Dock. Installation is hidden when running in a standalone window. Browsers require HTTPS or a local development origin such as `localhost`; opening `index.html` directly is unsupported. See the [installation requirements](https://web.dev/articles/install-criteria) and [service worker guidance](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers).
+
+The offline cache contains only bundled static files. Personal data remains in IndexedDB; backups, account APIs, arbitrary network requests and user-generated downloads are not cached. Cached files do not provide cross-device sync or a backup of the workspace. Installing the app does not make timers run after the app/browser closes or guarantee alerts while a device sleeps. Some browsers isolate installed-app storage; use backup/restore if your installed app has a separate workspace.
+
+Updates download as complete, versioned bundles. The current version stays active until **all Shiori windows/tabs are closed**; reopen to use a waiting update. Shiori displays an update notice and never forces a reload while you're working. Failed downloads preserve the previous offline version, and cache cleanup only touches this installation's own scope.
+
+Before committing/deploying any app changes, run:
+
+```sh
+npm run pwa:build
+npm test
+```
+
+Commit the generated `service-worker.js` with the app changes. `npm start` also refreshes it automatically. GitHub Pages can serve these committed files directly, with no deployment build or dependencies. All manifest URLs, shortcuts, registration and cache paths are relative, supporting both a domain root and a project path such as `/shiori/`. `scripts/pwa-icons.ps1` can regenerate PNG install icons from the existing Shiori character mark on Windows. The tests reject a stale generated bundle.
+
+## Timers and routines
+
+Open **Timers** from the navigation or **Open timers** on the homepage. Focus Timer offers editable 25/5/15-minute focus, short-break and long-break defaults, four focus rounds and a long break after every fourth round. Automatic progression is optional and off by default. Stopwatch & Laps records up to 500 laps, excluding paused time. Routine Timer repeats 1–20 named steps (1–86,400 whole seconds each) for 1–99 rounds, with exercise, meditation and breathing presets. Breathing cues are optional and the visual respects reduced motion.
+
+One active timer belongs to each tab. A compact header timer remains available across routes; replacing an unfinished timer or resetting it asks for confirmation. Absolute deadlines recover the correct phase/time after throttling or suspension. Automatic progression catches up to the current phase; manual progression waits at the next phase. Pause, resume, skip and a distraction-free view are available. Skip targets the displayed phase, including at a deadline. Idle, paused, waiting and completed timers schedule no polling; running clocks update at most once per second outside a visible stopwatch or breathing tool, with short deadlines still honored. Sound cues and browser notifications are opt-in, reset on reload, and cannot guarantee an alert while a device sleeps or a browser is closed. Opening notifications explicitly requests browser permission.
+
+Active clock state and laps recover through tab-scoped session storage on reload when available; closing the tab ends this session. They are excluded from workspace backups and session statistics. Save up to 100 routines in the canonical IndexedDB workspace; these are included in full backups and use revision checks to reject stale saves/deletions. Legacy backups without routines remain supported. Restoring a backup replaces saved routines and preserves the active timer; the routine editor becomes an unsaved draft. Changes in either settings form apply when starting a new session.
 
 ## Thinking and decisions
 
-The Thinking landing page offers **Think it through** for guided frameworks, **Compare your options** for a side-by-side board, and **Make a quick pick** for low-stakes decisions. The Quick Decision Picker accepts an optional question and 2–50 options, one per line. Blank lines and case-insensitive Unicode-normalized duplicates are ignored. Options allow up to 120 characters each; the question allows 160 characters. Include/exclude checkboxes temporarily remove options from the draw without deleting them; at least two distinct choices must remain enabled.
+The Thinking landing page offers **Think it through** for guided frameworks, **Compare your options** for a side-by-side board, and **Make a quick pick** for low-stakes decisions. The homepage's Thinking & Decisions card also links directly to **Quick Pick**. Quick Pick accepts an optional question and 2–50 options, one per line. Blank lines and case-insensitive Unicode-normalized duplicates are ignored. Options allow up to 120 characters each; the question allows 160 characters. Include/exclude checkboxes temporarily remove options from the draw without deleting them; at least two distinct choices must remain enabled.
 
 **Option Comparison Board:** Open **Compare your options**, review the four criteria, and choose **Create comparison board**. Start with two alternatives and add up to six. Give each an optional name and compare Benefits, Drawbacks, Uncertainties, and People affected. Mark one as your preference or click it again to clear the preference; the board does not score or rank alternatives. Removing an option containing text asks for confirmation, clears its preference if selected, and always preserves at least two options. Columns scroll horizontally inside the board on smaller screens.
 
@@ -70,7 +103,7 @@ Picker content stays in page memory when navigating within the session, clears o
 
 Draws keep the page in place: no automatic scrolling, a fixed-size card area, and reserved space for secondary controls and reflection prevent layout jumps during shuffle, reveal or Skip animation. Long card content scrolls inside the card. Keyboard focus recovery uses `preventScroll`.
 
-Choose **Thinking** in the main navigation or **Explore methods** on the homepage. The method selection page separates choosing an approach from starting a decision. The first method is the eight-step worksheet from the supplied reference; future methods are additional entries in `data/frameworks.json`, with their own IDs and versions.
+Choose **Thinking** in the main navigation or **Explore decision tools** on the homepage. The method selection page separates choosing an approach from starting a decision. The first method is the eight-step worksheet from the supplied reference; future methods are additional entries in `data/frameworks.json`, with their own IDs and versions.
 
 The Thinking page groups frameworks into **Decision-making** and **Self-reflection**. Choose a framework, review its introduction, then start a decision or reflection. Write a title and notes and navigate using Back/Next or the connected **thinking trail**. The trail marks the current step separately from steps with notes and updates as you write without moving focus. On mobile, the trail scrolls horizontally. Notes counts indicate where you have written, without scoring your answers or requiring completion of every step.
 

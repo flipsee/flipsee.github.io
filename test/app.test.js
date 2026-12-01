@@ -22,10 +22,12 @@ test('learning controller saves atomically through an injected adapter and prese
   let refresh;
   const spoken = [];
   const recordedEvents = [];
+  let keydown;
   const respond = (status, result) => ({ ok: status < 400, status, json: async () => structuredClone(result) });
   globalThis.document = { documentElement: { lang: 'en', setAttribute() {} }, getElementById: id => {
     assert.ok(elements.has(id), `Unknown element: ${id}`); return elements.get(id);
-  }, addEventListener() {} };
+  }, querySelector(selector) { assert.equal(selector, 'dialog[open]'); return [...elements.values()].find(element => element.open) || null; },
+  addEventListener(type, callback) { if (type === 'keydown') keydown = callback; } };
   globalThis.localStorage = { getItem: () => null };
   globalThis.confirm = () => true;
   globalThis.setInterval = fn => { refresh = fn; };
@@ -107,6 +109,16 @@ test('learning controller saves atomically through an injected adapter and prese
     assert.equal(remote.revision, initialRevision);
     action('[data-action]', { action: 'reveal' }); await settle();
     assert.equal(remote.data.study.session.revealed, true);
+    for (const id of ['workspace-backup-dialog', 'pwa-install-dialog']) {
+      elements.get(id).showModal();
+      const beforeModal = structuredClone(remote);
+      for (const key of ['1', '2', '3', ' ']) keydown({ key, code: key === ' ' ? 'Space' : 'Digit' + key, target: { tagName: 'DIALOG' }, preventDefault() {} });
+      await settle();
+      await refresh();
+      assert.deepEqual(remote, beforeModal, `${id} must block rating, flipping and background refresh`);
+      assert.equal(controller.canLeave(), false);
+      elements.get(id).close();
+    }
     failWrites = true;
     action('[data-rating]', { rating: 'good' }); await settle();
     assert.match(elements.get('notice').textContent, /Could not save/);

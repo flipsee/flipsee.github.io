@@ -43,7 +43,7 @@ export function connectWorkspaceBackup({ repository, onRestore, onStatus, canOpe
       if (read !== version || !dialog.open) return;
       preview = workspace; revision = current.revision;
       const cards = workspace.data.decks.reduce((sum, deck) => sum + deck.cards.length, 0);
-      $('workspace-backup-preview').textContent = `Ready to replace this workspace with ${workspace.data.decks.length} deck(s), ${cards} card(s), ${workspace.events.length} recorded review(s), ${workspace.rewards.filter(item => item.completedDay).length} completed session(s), and ${workspace.shared.worksheets.length} saved decision(s). Preferences and saved study position will also be replaced.`;
+      $('workspace-backup-preview').textContent = `Ready to replace this workspace with ${workspace.data.decks.length} deck(s), ${cards} card(s), ${workspace.events.length} recorded review(s), ${workspace.rewards.filter(item => item.completedDay).length} completed session(s), ${workspace.shared.worksheets.length} saved decision(s), and ${workspace.shared.routines?.length || 0} saved routine(s). Preferences and saved study position will also be replaced.`;
       $('restore-workspace').disabled = false;
     } catch (error) { if (read === version && dialog.open) $('workspace-backup-error').textContent = error.message; }
   });

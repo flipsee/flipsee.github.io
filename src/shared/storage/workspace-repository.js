@@ -5,6 +5,7 @@ import { validateReviewEvent } from '../../domain/review-event.js';
 import { advanceLocalRewards, localRewardSummary } from '../../domain/session-rewards.js';
 import { validateWorkspace } from './backup.js';
 import { validateDecision } from '../../modules/thinking/domain.js';
+import { validateRoutine } from '../../modules/timers/domain.js';
 
 function newWorkspace(now) {
   return { version: 1, id: crypto.randomUUID(), revision: 0, createdAt: now,
@@ -28,6 +29,31 @@ export function createWorkspaceRepository({ database = createDatabase(), now = D
   return {
     session: () => transaction(record => ({ result: present(record) })),
     decisions: () => transaction(record => ({ result: record.shared.worksheets })),
+    routines: () => transaction(record => ({ result: record.shared.routines || [] })),
+    async saveRoutine(routine, expectedRevision = null) {
+      const draft = validateRoutine(routine);
+      if (!draft.id) throw new Error('A saved routine needs an ID.');
+      return transaction(record => {
+        const routines = record.shared.routines ||= [];
+        const index = routines.findIndex(item => item.id === draft.id);
+        const previous = routines[index];
+        if (previous ? previous.revision !== expectedRevision : expectedRevision !== null) throw conflict();
+        if (!previous && routines.length >= 100) throw new Error('You can save up to 100 routines. Delete one before adding another.');
+        const saved = { ...draft, revision: (previous?.revision ?? 0) + 1 };
+        if (index < 0) routines.push(saved); else routines[index] = saved;
+        record.revision++;
+        return { write: true, result: saved };
+      });
+    },
+    deleteRoutine(id, expectedRevision) {
+      return transaction(record => {
+        const routines = record.shared.routines || [];
+        const index = routines.findIndex(item => item.id === id);
+        if (index < 0 || routines[index].revision !== expectedRevision) throw conflict();
+        routines.splice(index, 1); record.revision++;
+        return { write: true, result: { deleted: id } };
+      });
+    },
     deleteDecision(id, expectedRevision) {
       return transaction(record => {
         const index = record.shared.worksheets.findIndex(item => item.id === id);
@@ -94,6 +120,10 @@ export function createWorkspaceRepository({ database = createDatabase(), now = D
         const previousRevisions = new Map(record.shared.worksheets.map(item => [item.id, item.revision]));
         for (const decision of validated.shared.worksheets) {
           decision.revision = Math.max(decision.revision, previousRevisions.get(decision.id) ?? 0) + 1;
+        }
+        const previousRoutines = new Map((record.shared.routines || []).map(item => [item.id, item.revision]));
+        for (const routine of validated.shared.routines || []) {
+          routine.revision = Math.max(routine.revision, previousRoutines.get(routine.id) ?? 0) + 1;
         }
         // Retain a monotonically increasing local revision so stale tabs cannot overwrite a restore.
         Object.assign(record, validated, { id: crypto.randomUUID(), revision: record.revision + 1, version: 1 });
