@@ -72,8 +72,18 @@ try {
   }
   async function wait(expression) {
     const until = Date.now() + 12000;
-    while (Date.now() < until) { if (await evaluate(expression)) return; await pause(60); }
-    throw new Error(`Browser condition did not become true: ${expression}\n${await evaluate('document.body.innerText.slice(0,2500)')}\nRuntime errors: ${errors.join('\n')}`);
+    let lastError;
+    while (Date.now() < until) {
+      try {
+        if (await evaluate(expression)) return;
+      } catch (error) {
+        lastError = error;
+      }
+      await pause(60);
+    }
+    let body = '';
+    try { body = await evaluate('document.body.innerText.slice(0,2500)'); } catch { /* The document may still be navigating. */ }
+    throw new Error(`Browser condition did not become true: ${expression}\n${body}\nLast evaluation error: ${lastError?.message || '(none)'}\nRuntime errors: ${errors.join('\n')}`);
   }
   async function reloadPage() {
     // Page.reload can acknowledge before the old document is discarded.
