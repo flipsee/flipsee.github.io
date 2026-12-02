@@ -31,6 +31,28 @@
       ]
     },
     {
+      "id": "japanese-concepts-reflection",
+      "version": 1,
+      "kind": "reflection",
+      "name": "Japanese Concepts for Reflection",
+      "description": "A non-exhaustive collection of 12 ideas. Choose one that speaks to you; every perspective is optional, and you can skip any that do not fit.",
+      "sourceNote": "These 12 items are a non-exhaustive collection, not a single traditional canon. Meanings and use vary across time and context; several are contemporary interpretations. These brief explanations and prompts are Shiori's reflective adaptations, not definitive translations or medical advice.",
+      "steps": [
+        { "id": "mono-no-aware", "title": "Mono no aware", "prompt": "Often described as sensitivity to impermanence and the feelings it stirs. What passing moment or relationship would you like to notice and appreciate, without needing to hold onto it?" },
+        { "id": "ikigai", "title": "Ikigai", "prompt": "A sense of purpose, meaning, or a reason for living; it need not be a grand calling or fit a formula. What gives this part of your life meaning or makes it worth engaging with?" },
+        { "id": "kaizen", "title": "Kaizen", "prompt": "Often used today for ongoing improvement through small, practical changes. What is one small adjustment you could try, learn from, and revise?" },
+        { "id": "wabi-sabi", "title": "Wabi-sabi", "prompt": "An aesthetic often associated with imperfection, impermanence, and simplicity. What imperfect or changing thing can you appreciate while still acknowledging what may need care?" },
+        { "id": "shoshin", "title": "Shoshin", "prompt": "Often rendered as 'beginner's mind': approaching something with openness rather than assuming you already know. What might you ask or notice if you approached this as a learner?" },
+        { "id": "ichigo-ichie", "title": "Ichigo ichie", "prompt": "Often rendered 'one time, one meeting': this encounter is unrepeatable as it is. What deserves your full attention in this moment?" },
+        { "id": "mottainai", "title": "Mottainai", "prompt": "A sense of regret at waste, often used to encourage respect for resources. What resource—food, time, attention, or a skill—could you treat more thoughtfully, without turning it into self-blame?" },
+        { "id": "oubaitori", "title": "Oubaitori", "prompt": "Popularly explained through distinct flowering trees—plum, cherry, peach, and apricot—and used as a reminder not to compare your growth with others'. Where could you measure progress by your own values or circumstances instead?" },
+        { "id": "hara-hachi-bu", "title": "Hara hachi bu", "prompt": "A saying associated with eating until about 80% full, especially in popular accounts of Okinawan foodways. It is not a medical rule or a target to impose. What helps you notice and respond kindly to your own needs at meals?" },
+        { "id": "kintsugi", "title": "Kintsugi", "prompt": "The craft of repairing broken pottery with lacquer, sometimes highlighted with gold; a metaphor for repair that does not hide every trace. What could repair or support look like here? You do not need to treat painful experiences as gifts." },
+        { "id": "shinrin-yoku", "title": "Shinrin-yoku", "prompt": "Literally 'forest bathing': spending attentive, unhurried time in a forest setting. It is not a guaranteed health treatment. What nearby natural detail could you pause to notice in a way that feels safe and accessible to you?" },
+        { "id": "gaman", "title": "Gaman", "prompt": "Often translated as enduring difficulty with patience or self-restraint. Patience can help, but should not require tolerating harm. What can you meet patiently, and where might a boundary, help, or change be needed?" }
+      ]
+    },
+    {
       "id": "option-comparison",
       "version": 1,
       "layout": "comparison",

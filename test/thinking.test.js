@@ -7,7 +7,9 @@ import { createWorkspaceRepository } from '../src/shared/storage/workspace-repos
 import { exportBackup, readBackup } from '../src/shared/storage/backup.js';
 
 const method = JSON.parse(readFileSync(new URL('../data/frameworks.json', import.meta.url))).methods[0];
-const reflection = JSON.parse(readFileSync(new URL('../data/frameworks.json', import.meta.url))).methods.find(item => item.id === 'authenticity-growth');
+const catalog = JSON.parse(readFileSync(new URL('../data/frameworks.json', import.meta.url)));
+const reflection = catalog.methods.find(item => item.id === 'authenticity-growth');
+const concepts = catalog.methods.find(item => item.id === 'japanese-concepts-reflection');
 
 test('frameworks group decisions and reflections while older methods retain decision wording', () => {
   const groups = frameworkGroups([method, reflection]);
@@ -37,6 +39,23 @@ test('reflection snapshots, JSON and Markdown preserve lenses, insight, experime
   assert.doesNotMatch(markdown, /## Decision/);
   const list = renderSavedEntries([entry]);
   assert.match(list, />Reflection<\/span>/);
+});
+
+test('Japanese concepts are available as an optional self-reflection framework and survive worksheet export', () => {
+  validateMethod(concepts);
+  assert.equal(concepts.kind, 'reflection');
+  assert.equal(concepts.steps.length, 12);
+  assert.match(concepts.description, /Choose one/);
+  assert.match(concepts.sourceNote, /not a single traditional canon/);
+  const cards = renderFrameworkGroups([concepts]);
+  assert.match(cards, /Self-reflection/);
+  assert.match(cards, /Japanese Concepts for Reflection/);
+  const entry = createDecision(concepts);
+  entry.answers['ichigo-ichie'] = 'I want to be present in this conversation.';
+  const imported = readDecision(exportDecision(entry, 'json').text);
+  assert.deepEqual(imported.method, concepts);
+  assert.equal(imported.answers['ichigo-ichie'], entry.answers['ichigo-ichie']);
+  assert.equal(imported.answers.ikigai, '');
 });
 
 test('reflection saves and full backups preserve type and content alongside existing decisions', async () => {
